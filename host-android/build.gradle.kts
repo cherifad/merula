@@ -1,11 +1,11 @@
-// Android host: runs the Web Player in a WebView and exposes it as a SonoraApi, plus the
+// Android host: runs the Web Player in a WebView and exposes it as a MerulaApi, plus the
 // playback service (media session, notification, Android Auto browsing).
 plugins {
     alias(libs.plugins.android.library)
 }
 
 android {
-    namespace = "com.adlen.sonora.host.android"
+    namespace = "com.adlen.merula.host.android"
     compileSdk = 37
 
     defaultConfig {

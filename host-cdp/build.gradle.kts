@@ -21,7 +21,7 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
     // Live tests need Chrome with --remote-debugging-port and a signed-in Web Player.
-    systemProperty("sonora.cdp", providers.gradleProperty("cdp").getOrElse(""))
+    systemProperty("merula.cdp", providers.gradleProperty("cdp").getOrElse(""))
     testLogging { events("passed", "failed", "skipped"); showStandardStreams = true }
     outputs.upToDateWhen { false }
 }

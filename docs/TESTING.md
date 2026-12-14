@@ -320,7 +320,7 @@ The real link (Data Layer) needs a paired phone and watch: the companion reads t
 by the phone and sends the commands back.
 
 **Phone plugged into the PC (Windows adb)**: WSL cannot see USB, so
-`ADB=/mnt/c/platform-tools/adb.exe` and `tools/sonora-cli` remain usable. To tap an element without
+`ADB=/mnt/c/platform-tools/adb.exe` and `tools/merula-cli` remain usable. To tap an element without
 guessing coordinates: `ADB=… tools/adb-tap.sh "Albums"` (the visible text).
 
 **Screenshot library**: the test album is not enough to fill the screens.

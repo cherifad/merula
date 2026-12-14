@@ -25,7 +25,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Sonora"
+rootProject.name = "Merula"
 include(":app")
 include(":api")
 include(":api-spotify")

@@ -1,11 +1,11 @@
-// A Subsonic/OpenSubsonic backend for the Sonora API contract, under GPL-3.0.
+// A Subsonic/OpenSubsonic backend for the Merula API contract, under GPL-3.0.
 // This is the porting spike: it implements Home -> album -> playback and stubs the rest.
 plugins {
     alias(libs.plugins.android.library)
 }
 
 android {
-    namespace = "com.adlen.sonora.subsonic"
+    namespace = "com.adlen.merula.subsonic"
     compileSdk = 37
 
     defaultConfig {

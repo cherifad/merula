@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Announce a GitHub release of Sonora on Discord (webhook), as one tidy embed.
+"""Announce a GitHub release of Merula on Discord (webhook), as one tidy embed.
 
 usage: tools/discord_release.py TAG [--dry-run]
 env:   DISCORD_WEBHOOK_URL (required unless --dry-run), GITHUB_TOKEN (optional, API rate limit),
@@ -55,12 +55,12 @@ def payload(release):
         fields.append({"name": "Download", "value": f"[{apk['name']}]({apk['browser_download_url']}) ({size:.1f} MB)", "inline": True})
     fields.append({"name": "Release", "value": f"[{tag} on GitHub]({url})", "inline": True})
     return {
-        "username": "Sonora",
+        "username": "Merula",
         "avatar_url": LOGO,
-        "content": f"**Sonora {version}** is out.",
+        "content": f"**Merula {version}** is out.",
         "allowed_mentions": {"parse": []},
         "embeds": [{
-            "title": f"Sonora {version}",
+            "title": f"Merula {version}",
             "url": url,
             "description": shorten(notes, url),
             "color": GREEN,

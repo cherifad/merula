@@ -357,16 +357,24 @@ cheap: no listing, no install base, no name a stranger already owns.
       themed monochrome layer, notification icon, splash, About sheet and `site/favicon.svg`.
       The five bars and the leftover Myspoti wave in the accent icons are both gone.
 
-### 16.2 The mechanical rename (next)
+### 16.2 The mechanical rename (done: ids)
 
-- [ ] `applicationId` / namespaces `com.adlen.sonora.*` → `com.adlen.merula.*`, all modules,
-      the `sonora` package directories, and the preference migration for existing installs.
-- [ ] Identifiers that only a developer or a server sees: `SonoraRuntime`, `Theme.Sonora`,
-      `sonora_strings.xml`, `sonora_ic_notification`, `sonora_shuffle_*`, the `Sonora` and
-      `SonoraCli` log tags, `c=Sonora` in the Subsonic auth, the user agents, the ingest image.
+- [x] `applicationId` / namespaces `com.adlen.merula.*`, all modules and the 16 `com/adlen/sonora`
+      package directories. The old package is a different app: a Sonora install cannot upgrade
+      into this one, and its data is unreachable by design — users uninstall and install again.
+- [x] Identifiers that only a developer or a server sees: `MerulaRuntime`, `Theme.Merula`,
+      `merula_strings.xml`, `merula_ic_notification`, `merula_shuffle_*`, the `Merula` and
+      `MerulaCli` log tags, `c=Merula` in the Subsonic auth, `merula_prefs`, the Wear paths,
+      the wake locks, the release asset names. Older `sonora-<version>.apk` assets are still
+      accepted by the updater so 1.x releases stay installable.
+- [x] `tools/sonora-cli` → `tools/merula-cli` with the references in the code and `docs/cli.md`.
+
+### 16.3 The addresses (next)
+
 - [ ] Repository, site and tooling addresses: `cherifad/sonora` → `cherifad/merula`,
       `ghcr.io/cherifad/sonora-ingest`, `cherifad.github.io/sonora`, `docs/screenshots/sonora`,
-      `tools/sonora-cli`, the Discord release bot.
+      the Discord release bot, the Go module `sonora-ingest`, the README/ROADMAP/PORTING text.
+      The repository rename on GitHub itself is the owner's call: every link moves with it.
 - [ ] Keep `docs/releases/*` and `docs/CHANGELOG-full.md` as written: 1.x shipped as Sonora.
 
 ---
@@ -485,6 +493,7 @@ cheap: no listing, no install base, no name a stranger already owns.
 | 2026-12-10 | — | `v1.7.0` stable released from `main` at `887180b`; signed APK 18,049,736 bytes, curated notes in `docs/releases/1.7.0.md` | release |
 | 2026-12-11 | — | English/French product site in `site/` with the Pages workflow; device-framed screenshots, self-hosted Geist, direct APK link | `feat(site)` |
 | 2026-12-14 | 16 | The name Sonora is already a music client (`sonorahq/sonora`, two Play listings) and its five-bar mark was shared: app now says Merula everywhere a user reads it, with a blackbird mark (launcher, accents, monochrome, notification, splash, About, favicon) | `refactor(brand)` |
+| 2026-12-14 | 16 | Package ids, namespaces, classes, resource names, prefs, log tags, `c=Merula`, release asset names and the CLI tool are Merula; the old package cannot upgrade, so a Sonora install is replaced by a fresh one | `refactor(rename)!` |
 
 ## Decisions and risks
 

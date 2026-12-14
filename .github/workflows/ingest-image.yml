@@ -1,7 +1,7 @@
 name: Ingest image
 
 # Builds the companion service (ingest/) and publishes it to the GitHub Container Registry.
-# A Sonora release tag vX.Y.Z publishes 1.Y.Z, 1.Y and latest; a manual run can publish any
+# A Merula release tag vX.Y.Z publishes 1.Y.Z, 1.Y and latest; a manual run can publish any
 # tag (edge, a test build) from the branch it is started on.
 on:
   push:

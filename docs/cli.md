@@ -1,11 +1,11 @@
-# Driving the app over adb (`tools/sonora-cli`)
+# Driving the app over adb (`tools/merula-cli`)
 
 Debug and beta builds answer a few commands sent over adb, so a test (or an agent) checks a feature
 through the app's own code paths without screenshots or taps. Stable releases leave the receiver
 off in their manifest, and it answers nothing outside debug and beta builds even if turned on.
 
 ```
-tools/sonora-cli [-p com.adlen.sonora.dev] [-s serial] [-t 40] [--raw] <command> [args…]
+tools/merula-cli [-p com.adlen.sonora.dev] [-s serial] [-t 40] [--raw] <command> [args…]
 ```
 
 Each command is one broadcast (`<package>.CLI`, held to the adb shell by the `DUMP` permission).
@@ -34,4 +34,4 @@ the values of fields and URL parameters named like a token, key, signature, sess
 password. All replace with `***`; no command reads the app's own account tokens.
 
 In a script, `--raw` prints the whole reply (`{"ok":…,"cmd":…,"result":…}`) and the exit code says
-whether it worked, e.g. `tools/sonora-cli --raw status | jq .result.playing`.
+whether it worked, e.g. `tools/merula-cli --raw status | jq .result.playing`.

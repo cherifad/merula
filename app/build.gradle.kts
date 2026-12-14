@@ -15,20 +15,20 @@ val keystoreProperties = Properties().apply {
 
 
 android {
-    namespace = "com.adlen.sonora.engine"
+    namespace = "com.adlen.merula.engine"
     compileSdk = 37
 
-    // Two channels that install side by side: betas ("2.0.0-beta.3") stay "com.adlen.sonora",
-    // signed with the first key, as "Sonora Beta"; releases are "com.adlen.sonora.stable",
-    // signed with their own key, as "Sonora".
+    // Two channels that install side by side: betas ("2.0.0-beta.3") stay "com.adlen.merula",
+    // signed with the first key, as "Merula Beta"; releases are "com.adlen.merula.stable",
+    // signed with their own key, as "Merula".
     // Local builds (no version given) are on the beta side, like the phone test builds.
     val version = (findProperty("appVersionName") as String?) ?: "2.3.0"
     // "-beta" as in UpdateChecker.isBeta, one predicate for the app id, the label and the log stripping.
     val beta = findProperty("appVersionName") == null || version.contains("-beta")
     defaultConfig {
-        applicationId = "com.adlen.sonora"
+        applicationId = "com.adlen.merula"
         manifestPlaceholders["appLabel"] = "Merula"
-        // The adb command line (com.adlen.sonora.app.cli): betas and debug builds only.
+        // The adb command line (com.adlen.merula.app.cli): betas and debug builds only.
         manifestPlaceholders["cliEnabled"] = "false"
         minSdk = 29
         targetSdk = 36
