@@ -44,7 +44,7 @@ import kotlinx.coroutines.launch
 
 // The fork's own source, so the GPL's "corresponding source" is one tap away (a build
 // with -PupdateRepo points both this and the update check at another repository).
-private val repo get() = BuildConfig.UPDATE_REPO.ifBlank { "cherifad/sonora" }
+private val repo get() = BuildConfig.UPDATE_REPO.ifBlank { "cherifad/merula" }
 
 private fun openUrl(context: Context, url: String) {
     runCatching {

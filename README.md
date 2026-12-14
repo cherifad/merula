@@ -1,12 +1,12 @@
-# Sonora
+# Merula
 
-[![CI](https://img.shields.io/github/actions/workflow/status/cherifad/sonora/ci.yml?branch=develop&label=CI&style=flat-square)](https://github.com/cherifad/sonora/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/cherifad/sonora?style=flat-square&label=release&color=FF4F7B&sort=semver)](https://github.com/cherifad/sonora/releases/latest) [![License](https://img.shields.io/github/license/cherifad/sonora?style=flat-square&label=license&color=2EA44F)](LICENSE) [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
+[![CI](https://img.shields.io/github/actions/workflow/status/cherifad/merula/ci.yml?branch=develop&label=CI&style=flat-square)](https://github.com/cherifad/merula/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/cherifad/merula?style=flat-square&label=release&color=FF4F7B&sort=semver)](https://github.com/cherifad/merula/releases/latest) [![License](https://img.shields.io/github/license/cherifad/merula?style=flat-square&label=license&color=2EA44F)](LICENSE) [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
 
 An Android **Subsonic / OpenSubsonic** music client for **Jellyfin (with Subfin)** and
 **Navidrome**, built on the GPL-3.0 [Myspoti](https://github.com/kota-zo/myspoti) interface with
 a native Subsonic backend (Media3 / ExoPlayer) in place of the Spotify Web Player.
 
-Sonora is the app; your server is the source of truth. It speaks the Subsonic API (token auth),
+Merula is the app; your server is the source of truth. It speaks the Subsonic API (token auth),
 so the same build works with Jellyfin/Subfin, Navidrome and other OpenSubsonic servers.
 
 > **License: GPL-3.0.** See [`LICENSE`](LICENSE) and
@@ -25,31 +25,31 @@ in either look's **Accent colour** row applies to both.
 
 | Home | Library | Album | Player |
 |:--:|:--:|:--:|:--:|
-| [![Home](docs/screenshots/sonora/immersive-home.png)](docs/screenshots/sonora/immersive-home.png) | [![Library](docs/screenshots/sonora/immersive-library.png)](docs/screenshots/sonora/immersive-library.png) | [![Album](docs/screenshots/sonora/immersive-album.png)](docs/screenshots/sonora/immersive-album.png) | [![Player](docs/screenshots/sonora/immersive-player.png)](docs/screenshots/sonora/immersive-player.png) |
+| [![Home](docs/screenshots/merula/immersive-home.png)](docs/screenshots/merula/immersive-home.png) | [![Library](docs/screenshots/merula/immersive-library.png)](docs/screenshots/merula/immersive-library.png) | [![Album](docs/screenshots/merula/immersive-album.png)](docs/screenshots/merula/immersive-album.png) | [![Player](docs/screenshots/merula/immersive-player.png)](docs/screenshots/merula/immersive-player.png) |
 
 **Classic**
 
 | Home | Library | Album | Player |
 |:--:|:--:|:--:|:--:|
-| [![Home](docs/screenshots/sonora/classic-home.png)](docs/screenshots/sonora/classic-home.png) | [![Library](docs/screenshots/sonora/classic-library.png)](docs/screenshots/sonora/classic-library.png) | [![Album](docs/screenshots/sonora/classic-album.png)](docs/screenshots/sonora/classic-album.png) | [![Player](docs/screenshots/sonora/classic-player.png)](docs/screenshots/sonora/classic-player.png) |
+| [![Home](docs/screenshots/merula/classic-home.png)](docs/screenshots/merula/classic-home.png) | [![Library](docs/screenshots/merula/classic-library.png)](docs/screenshots/merula/classic-library.png) | [![Album](docs/screenshots/merula/classic-album.png)](docs/screenshots/merula/classic-album.png) | [![Player](docs/screenshots/merula/classic-player.png)](docs/screenshots/merula/classic-player.png) |
 
 **Tablet** (from 840 dp the album and playlist pages split in two: cover and controls on the
 left, the track list on the right)
 
 | Home | Library | Album | Player |
 |:--:|:--:|:--:|:--:|
-| [![Home](docs/screenshots/sonora/tablet-home.png)](docs/screenshots/sonora/tablet-home.png) | [![Library](docs/screenshots/sonora/tablet-library.png)](docs/screenshots/sonora/tablet-library.png) | [![Album](docs/screenshots/sonora/tablet-album.png)](docs/screenshots/sonora/tablet-album.png) | [![Player](docs/screenshots/sonora/tablet-player.png)](docs/screenshots/sonora/tablet-player.png) |
+| [![Home](docs/screenshots/merula/tablet-home.png)](docs/screenshots/merula/tablet-home.png) | [![Library](docs/screenshots/merula/tablet-library.png)](docs/screenshots/merula/tablet-library.png) | [![Album](docs/screenshots/merula/tablet-album.png)](docs/screenshots/merula/tablet-album.png) | [![Player](docs/screenshots/merula/tablet-player.png)](docs/screenshots/merula/tablet-player.png) |
 
 **Wear OS** (a companion: the watch shows what the phone plays and drives it, the phone keeps the
 audio)
 
 | Now playing | Up next |
 |:--:|:--:|
-| [![Now playing](docs/screenshots/sonora/wear-nowplaying.png)](docs/screenshots/sonora/wear-nowplaying.png) | [![Up next](docs/screenshots/sonora/wear-queue.png)](docs/screenshots/sonora/wear-queue.png) |
+| [![Now playing](docs/screenshots/merula/wear-nowplaying.png)](docs/screenshots/merula/wear-nowplaying.png) | [![Up next](docs/screenshots/merula/wear-queue.png)](docs/screenshots/merula/wear-queue.png) |
 
-Also: [Immersive search](docs/screenshots/sonora/immersive-search.png) ·
-[Classic search](docs/screenshots/sonora/classic-search.png) ·
-[Downloads and offline](docs/screenshots/sonora/immersive-downloads.png).
+Also: [Immersive search](docs/screenshots/merula/immersive-search.png) ·
+[Classic search](docs/screenshots/merula/classic-search.png) ·
+[Downloads and offline](docs/screenshots/merula/immersive-downloads.png).
 
 ## What it does
 
@@ -89,7 +89,7 @@ Also: [Immersive search](docs/screenshots/sonora/immersive-search.png) ·
 
 ## Install
 
-Releases are published on the [releases page](https://github.com/cherifad/sonora/releases).
+Releases are published on the [releases page](https://github.com/cherifad/merula/releases).
 Download `app-mobile-release.apk` and install it on the phone (Android 10+).
 
 On first launch, enter the server URL and credentials:
@@ -110,7 +110,7 @@ printf 'sdk.dir=/path/to/android-sdk\n' > local.properties
 
 ./gradlew :app:assembleDebug             # both flavors
 # Phone/Android Auto APK: app/build/outputs/apk/mobile/debug/app-mobile-debug.apk
-# Debug package:          com.adlen.sonora.dev
+# Debug package:          com.adlen.merula.dev
 
 adb install -r app/build/outputs/apk/mobile/debug/app-mobile-debug.apk
 ```
@@ -120,7 +120,7 @@ Tests:
 ```bash
 ./gradlew :api-subsonic:testDebugUnitTest :app:testMobileDebugUnitTest   # JVM, no device
 ./gradlew :app:connectedMobileDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.package=com.adlen.sonora.test.ui     # UI, on a device/emulator
+  -Pandroid.testInstrumentationRunnerArguments.package=com.adlen.merula.test.ui     # UI, on a device/emulator
 ```
 
 ## Branches and releases
@@ -135,10 +135,10 @@ See [`docs/RELEASING.md`](docs/RELEASING.md) for the secrets and the exact steps
 
 ```
 app/            Compose UI (Myspoti fork)
-api/            domain contract (SonoraApi, models)
+api/            domain contract (MerulaApi, models)
 api-subsonic/   Subsonic/OpenSubsonic backend + Media3 player
 api-spotify/    upstream Spotify engine (kept for reference, never started)
-host-android/   Android runtime (SonoraRuntime, playback service)
+host-android/   Android runtime (MerulaRuntime, playback service)
 host-cdp/       upstream CDP tooling (reference)
 docs/           testing, releasing, Navidrome compatibility, screenshots
 tools/          emulator, AVD and device scripts
@@ -165,5 +165,5 @@ UI references them; the app itself only starts the Subsonic backend.
 ## Licence
 
 GPL-3.0. If you distribute a binary, publish the complete corresponding source under GPL-3.0
-and keep the notices. Sonora ships no Spotify assets and is not affiliated with Spotify,
+and keep the notices. Merula ships no Spotify assets and is not affiliated with Spotify,
 Jellyfin or Navidrome.

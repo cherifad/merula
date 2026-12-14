@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
  */
 object DroppedNeedleSettings {
     private const val SECURE_PREFS = "droppedneedle_secure"
-    private const val MASTER_KEY = "sonora_droppedneedle"
+    private const val MASTER_KEY = "merula_droppedneedle"
     private const val KEY_URL = "baseUrl"
     private const val KEY_TOKEN = "token"
     private const val KEY_SESSION = "sessionId"

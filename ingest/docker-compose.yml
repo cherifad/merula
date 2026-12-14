@@ -1,4 +1,4 @@
-# Navidrome + sonora-ingest, sharing one music folder.
+# Navidrome + merula-ingest, sharing one music folder.
 # Set INGEST_TOKEN and NAVIDROME_PASSWORD, then:
 #   docker compose up -d
 # The scanned library lives in ./music/navidrome; test fixtures can stay in ./music.
@@ -17,7 +17,7 @@ services:
 
   ingest:
     # Published image (linux/amd64 + linux/arm64); no Go toolchain needed.
-    image: ghcr.io/cherifad/sonora-ingest:latest
+    image: ghcr.io/cherifad/merula-ingest:latest
     # To build from this checkout instead, comment the image line and uncomment:
     # build: .
     ports:
@@ -29,7 +29,7 @@ services:
     environment:
       TOKEN: ${INGEST_TOKEN:?set INGEST_TOKEN}
       LIBRARY_PATH: /music/navidrome
-      INCOMING_PATH: /music/navidrome/.sonora-ingest
+      INCOMING_PATH: /music/navidrome/.merula-ingest
       SERVER_TYPE: navidrome
       SCAN_URL: http://navidrome:4533
       SCAN_USER: "${NAVIDROME_USER:-admin}"

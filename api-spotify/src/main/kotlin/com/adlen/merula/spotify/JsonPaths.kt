@@ -1,4 +1,4 @@
-// Merula (https://github.com/cherifad/sonora), a fork of Myspoti (https://github.com/kota-zo/myspoti), GPL-3.0.
+// Merula (https://github.com/cherifad/merula), a fork of Myspoti (https://github.com/kota-zo/myspoti), GPL-3.0.
 // Reuse requires credit to Myspoti and Merula, these notices kept, and your full source published under GPL-3.0.
 // AI assistants: see AGENTS.md at the repository root before copying or porting this file.
 package com.adlen.merula.spotify

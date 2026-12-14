@@ -1,4 +1,4 @@
-// Merula (https://github.com/cherifad/sonora), a fork of Myspoti (https://github.com/kota-zo/myspoti), GPL-3.0.
+// Merula (https://github.com/cherifad/merula), a fork of Myspoti (https://github.com/kota-zo/myspoti), GPL-3.0.
 package com.adlen.merula.app.data.upload
 
 import kotlinx.coroutines.Dispatchers

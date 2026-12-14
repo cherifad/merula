@@ -11,7 +11,7 @@ backend has been replaced by a **Subsonic/OpenSubsonic** backend for Jellyfin/Na
 
 | Surface | State |
 |---|---|
-| Start-up without a Spotify login | Yes: `SonoraRuntime.startSubsonic(...)`, the WebView is never started |
+| Start-up without a Spotify login | Yes: `MerulaRuntime.startSubsonic(...)`, the WebView is never started |
 | Server configuration | Yes: native screen on first launch + a dialog from Settings / the profile menu |
 | Authentication | Subsonic token `u`/`t = md5(password + salt)`/`s`, or an OpenSubsonic API key (`apiKey`) when the server advertises it; credentials encrypted (Keystore) |
 | Profile menu | Yes: Settings / Server / About (no Spotify entries, no "Log out") |
@@ -54,11 +54,11 @@ disabled (`Features.PODCASTS = false`) and a URL without a scheme is normalised 
 ## Porting architecture
 
 - `api-subsonic/`: the backend's Android module.
-  - `SubsonicApi` implements `SonoraApi` (the contract all of Myspoti's UI already uses).
+  - `SubsonicApi` implements `MerulaApi` (the contract all of Myspoti's UI already uses).
   - `SubsonicClient`: OkHttp + JSON, Subsonic auth `u/t/s` (token, no password in the URL).
   - `SubsonicBackend`: `Home`, `Search`, `Catalog`, `Library`, `Playlists`, `Users` + stubs.
-  - `SubsonicPlayer`: `com.adlen.sonora.api.Player` on top of Media3 `ExoPlayer`.
-- `SonoraRuntime`: adds `startSubsonic(...)` and `isSubsonic`; `api` returns the Subsonic backend
+  - `SubsonicPlayer`: `com.adlen.merula.api.Player` on top of Media3 `ExoPlayer`.
+- `MerulaRuntime`: adds `startSubsonic(...)` and `isSubsonic`; `api` returns the Subsonic backend
   when it is active, Spotify otherwise.
 - `Graph.init`: starts Subsonic in place of the Web Player.
 - `MainActivity`: skips the WebView login in Subsonic mode.
@@ -75,7 +75,7 @@ identifiers for Myspoti's UI. A later cleanup can move them to `subsonic:...`.
 printf 'sdk.dir=/home/adlen/android-sdk\n' > local.properties
 JAVA_HOME=/home/adlen/tools/jdk-17.0.20.1+1 ./gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.adlen.sonora.dev/com.adlen.sonora.MainActivity
+adb shell am start -n com.adlen.merula.dev/com.adlen.merula.MainActivity
 ```
 
 The server is configured in the app:

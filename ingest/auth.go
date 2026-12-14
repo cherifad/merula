@@ -28,7 +28,7 @@ type TokenIssuer struct {
 }
 
 func NewTokenIssuer(secret string, ttl time.Duration) *TokenIssuer {
-	sum := sha256.Sum256([]byte("sonora-ingest:" + secret))
+	sum := sha256.Sum256([]byte("merula-ingest:" + secret))
 	return &TokenIssuer{secret: sum[:], ttl: ttl}
 }
 

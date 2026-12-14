@@ -30,7 +30,7 @@ type SubsonicScanner struct {
 func (s *SubsonicScanner) endpoint(method string, params, auth url.Values) string {
 	q := url.Values{}
 	q.Set("v", "1.16.1")
-	q.Set("c", "sonora-ingest")
+	q.Set("c", "merula-ingest")
 	q.Set("f", "json")
 	if len(auth) == 0 {
 		salt := randomSalt()

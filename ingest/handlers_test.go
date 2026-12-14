@@ -316,7 +316,7 @@ func TestCreateUploadNeedsReviewWhenMusicBrainzDoesNotKnowIt(t *testing.T) {
 	defer mb.Close()
 
 	server, _ := newTestServer(t)
-	server.mb = NewMusicBrainz(mb.URL, "sonora-test/1.0")
+	server.mb = NewMusicBrainz(mb.URL, "merula-test/1.0")
 	body := `{"filename":"a.flac","size":5,"sha256":"new-hash","metadata":{"title":"Made Up","artist":"Nobody","album":"Nowhere","durationMs":60000}}`
 	rec := call(server, http.MethodPost, "/uploads", []byte(body), nil, true)
 	if rec.Code != http.StatusOK {

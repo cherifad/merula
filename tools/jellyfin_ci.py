@@ -22,7 +22,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-AUTH_TEMPLATE = 'MediaBrowser Client="sonora-ci", Device="ci", DeviceId="sonora-ci", Version="1.0"'
+AUTH_TEMPLATE = 'MediaBrowser Client="merula-ci", Device="ci", DeviceId="merula-ci", Version="1.0"'
 
 
 def request(args, method, path, body=None, token=None, timeout=20):

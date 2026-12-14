@@ -73,7 +73,7 @@ The workflow:
 3. signs with the keystore from the secrets;
 4. publishes **`app-mobile-release.apk`** in the GitHub Release;
 5. the **`Ingest image`** workflow publishes the companion service to GHCR
-   (`ghcr.io/cherifad/sonora-ingest:X.Y.Z`, `:X.Y`, `:latest`, amd64 + arm64).
+   (`ghcr.io/cherifad/merula-ingest:X.Y.Z`, `:X.Y`, `:latest`, amd64 + arm64).
 
 The release page starts with the notes GitHub generates from the commits. Replace them with the
 curated file once the workflow has published:

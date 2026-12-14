@@ -5,7 +5,7 @@ through the app's own code paths without screenshots or taps. Stable releases le
 off in their manifest, and it answers nothing outside debug and beta builds even if turned on.
 
 ```
-tools/merula-cli [-p com.adlen.sonora.dev] [-s serial] [-t 40] [--raw] <command> [args…]
+tools/merula-cli [-p com.adlen.merula.dev] [-s serial] [-t 40] [--raw] <command> [args…]
 ```
 
 Each command is one broadcast (`<package>.CLI`, held to the adb shell by the `DUMP` permission).
@@ -17,7 +17,7 @@ time), `2` device unreachable (`adb get-state` is not `device`, or several devic
 `3` adb failed, `4` the app is not installed (`pm path`), `5` disabled in this build (a stable build
 has no CLI receiver: it leaves the broadcast's result at 0, where the receiver sets 1). The script always targets one device: `-s` or `ANDROID_SERIAL`, else the only one adb
 lists; with several and none named it refuses. `ADB`, `ANDROID_SERIAL` and `MYSPOTI_PACKAGE` override
-the defaults (the beta is `-p com.adlen.sonora`).
+the defaults (the beta is `-p com.adlen.merula`).
 
 ## Commands
 

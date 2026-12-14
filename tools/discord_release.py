@@ -3,22 +3,22 @@
 
 usage: tools/discord_release.py TAG [--dry-run]
 env:   DISCORD_WEBHOOK_URL (required unless --dry-run), GITHUB_TOKEN (optional, API rate limit),
-       GITHUB_REPOSITORY (default cherifad/sonora)
+       GITHUB_REPOSITORY (default cherifad/merula)
 
 The embed carries the release's notes (its CHANGELOG section, without GitHub's generated
 part), a link to the release page and a direct link to the APK. No third-party packages.
 """
 import json, os, re, sys, urllib.request
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "cherifad/sonora")
+REPO = os.environ.get("GITHUB_REPOSITORY", "cherifad/merula")
 GREEN = 0x1ED760
-LOGO = f"https://raw.githubusercontent.com/{REPO}/main/docs/brand/sonora-logo-512.png"
+LOGO = f"https://raw.githubusercontent.com/{REPO}/main/docs/brand/merula-logo-512.png"
 MAX_DESCRIPTION = 3900  # Discord allows 4096 in an embed description
 
 
 def github(path):
     req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{path}",
-                                 headers={"Accept": "application/vnd.github+json", "User-Agent": "sonora-release-bot"})
+                                 headers={"Accept": "application/vnd.github+json", "User-Agent": "merula-release-bot"})
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
@@ -86,7 +86,7 @@ def main():
         print("DISCORD_WEBHOOK_URL is not set: nothing posted.")
         return
     req = urllib.request.Request(hook, data=json.dumps(data).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "User-Agent": "sonora-release-bot"})
+                                 headers={"Content-Type": "application/json", "User-Agent": "merula-release-bot"})
     with urllib.request.urlopen(req, timeout=20) as r:
         print(f"Posted {release['tag_name']} to Discord ({r.status}).")
 

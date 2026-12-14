@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end checks for sonora-ingest, against a running service.
+"""End-to-end checks for merula-ingest, against a running service.
 
   INGEST_URL=http://127.0.0.1:8088 INGEST_TOKEN=test python3 e2e_test.py
 
@@ -149,7 +149,7 @@ def main():
     print("zip rejected", status, rejected)
     assert status == 422
 
-    short = "/tmp/sonora-ingest-short.flac"
+    short = "/tmp/merula-ingest-short.flac"
     with open(short, "wb") as handle:
         handle.write(b"not really audio")
     status, created = json_request("POST", "/uploads", {
