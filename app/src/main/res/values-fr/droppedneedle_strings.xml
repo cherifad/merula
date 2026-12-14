@@ -10,7 +10,7 @@
     <string name="droppedneedle_link_none">Non connecté</string>
     <string name="droppedneedle_link_connected">Connecté en tant que %1$s</string>
     <string name="droppedneedle_link_expires">Jeton valable jusqu’au %1$s</string>
-    <string name="droppedneedle_link_intro">Connectez-vous une fois pour demander de la musique. L’application conserve un jeton nommé « Sonora on Android », jamais votre mot de passe, et vous pouvez le révoquer dans DroppedNeedle.</string>
+    <string name="droppedneedle_link_intro">Connectez-vous une fois pour demander de la musique. L’application conserve un jeton nommé « Merula on Android », jamais votre mot de passe, et vous pouvez le révoquer dans DroppedNeedle.</string>
     <string name="droppedneedle_server">Adresse du serveur</string>
     <string name="droppedneedle_username">Nom d’utilisateur</string>
     <string name="droppedneedle_password">Mot de passe</string>

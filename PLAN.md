@@ -339,6 +339,38 @@ report arrives with the server facts needed to reproduce it.
 
 ---
 
+## Phase 16 — Rename to Merula (the Sonora name was taken)
+
+Sonora is already the name of a music client: `sonorahq/sonora` (Rust, GPL-3.0, Subsonic and
+Navidrome in its topics, 3.7k★, packaged in Snap/AUR/Flathub/WinGet, created 2026-08-03) and
+two Play listings (*Sonora: Music Player*, *Sonora: Offline Music Player*). Its mark — five
+symmetric rounded bars — was also the app's, drawn here independently on 2026-11-05 but
+indistinguishable beside the same word. Renaming before a Play listing is what keeps this
+cheap: no listing, no install base, no name a stranger already owns.
+
+### 16.1 The visible rename (done)
+
+- [x] `app_name`, `wear_app_name` and the debug label say Merula, in every locale.
+- [x] Every user-visible string that said Sonora says Merula (16 locales, dialogue copy,
+      share card, welcome wordmark, diagnostic report, DroppedNeedle token label).
+- [x] New mark: a blackbird, in the launcher (default + four accent variants, dark tile),
+      themed monochrome layer, notification icon, splash, About sheet and `site/favicon.svg`.
+      The five bars and the leftover Myspoti wave in the accent icons are both gone.
+
+### 16.2 The mechanical rename (next)
+
+- [ ] `applicationId` / namespaces `com.adlen.sonora.*` → `com.adlen.merula.*`, all modules,
+      the `sonora` package directories, and the preference migration for existing installs.
+- [ ] Identifiers that only a developer or a server sees: `SonoraRuntime`, `Theme.Sonora`,
+      `sonora_strings.xml`, `sonora_ic_notification`, `sonora_shuffle_*`, the `Sonora` and
+      `SonoraCli` log tags, `c=Sonora` in the Subsonic auth, the user agents, the ingest image.
+- [ ] Repository, site and tooling addresses: `cherifad/sonora` → `cherifad/merula`,
+      `ghcr.io/cherifad/sonora-ingest`, `cherifad.github.io/sonora`, `docs/screenshots/sonora`,
+      `tools/sonora-cli`, the Discord release bot.
+- [ ] Keep `docs/releases/*` and `docs/CHANGELOG-full.md` as written: 1.x shipped as Sonora.
+
+---
+
 ## Progress log
 
 | Date | Phase | What landed | Commit |
@@ -452,6 +484,7 @@ report arrives with the server facts needed to reproduce it.
 | 2026-12-10 | — | One chip per look: artist releases and Recap use the shared capsules; every filter chip is a capsule, 8 dp apart, ≥48 dp wide, on the look's height | `refactor(ui)` |
 | 2026-12-10 | — | `v1.7.0` stable released from `main` at `887180b`; signed APK 18,049,736 bytes, curated notes in `docs/releases/1.7.0.md` | release |
 | 2026-12-11 | — | English/French product site in `site/` with the Pages workflow; device-framed screenshots, self-hosted Geist, direct APK link | `feat(site)` |
+| 2026-12-14 | 16 | The name Sonora is already a music client (`sonorahq/sonora`, two Play listings) and its five-bar mark was shared: app now says Merula everywhere a user reads it, with a blackbird mark (launcher, accents, monochrome, notification, splash, About, favicon) | `refactor(brand)` |
 
 ## Decisions and risks
 

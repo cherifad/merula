@@ -63,7 +63,7 @@ import java.text.DateFormat
 import java.util.Date
 
 /** The companion token's label: stable, so reconnecting replaces the previous token. */
-internal const val DROPPEDNEEDLE_TOKEN_LABEL = "Sonora on Android"
+internal const val DROPPEDNEEDLE_TOKEN_LABEL = "Merula on Android"
 
 /**
  * The link form: the site root, the account and its password, once. The password is traded

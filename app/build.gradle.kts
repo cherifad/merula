@@ -27,7 +27,7 @@ android {
     val beta = findProperty("appVersionName") == null || version.contains("-beta")
     defaultConfig {
         applicationId = "com.adlen.sonora"
-        manifestPlaceholders["appLabel"] = "Sonora"
+        manifestPlaceholders["appLabel"] = "Merula"
         // The adb command line (com.adlen.sonora.app.cli): betas and debug builds only.
         manifestPlaceholders["cliEnabled"] = "false"
         minSdk = 29
@@ -93,7 +93,7 @@ android {
         debug {
             // Installs next to the release apps (own data, own sign-in).
             applicationIdSuffix = ".dev"
-            manifestPlaceholders["appLabel"] = "Sonora dev"
+            manifestPlaceholders["appLabel"] = "Merula dev"
             manifestPlaceholders["cliEnabled"] = "true"
         }
         release {
@@ -104,7 +104,7 @@ android {
             // beta on the test phone without replacing the signed beta installed there.
             if (findProperty("overDev") != null) {
                 applicationIdSuffix = ".dev"
-                manifestPlaceholders["appLabel"] = "Sonora dev"
+                manifestPlaceholders["appLabel"] = "Merula dev"
             }
             isMinifyEnabled = true
             isShrinkResources = true

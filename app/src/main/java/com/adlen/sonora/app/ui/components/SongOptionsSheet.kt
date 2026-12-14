@@ -220,7 +220,7 @@ fun SongOptionsSheet(
                         }.getOrNull()
                         if (share != null) {
                             val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
-                            clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("Sonora", share.url))
+                            clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("Merula", share.url))
                             toast(context.getString(R.string.share_link_copied))
                         } else {
                             toast(context.getString(R.string.share_link_failed))

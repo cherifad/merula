@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sonora's own texts (English default, French). -->
+<!-- Merula's own texts (English default, French). -->
 <resources>
     <string name="welcome_lead">Ta musique,</string>
     <string name="welcome_rotate_ads">sans pubs.</string>
@@ -7,7 +7,7 @@
     <string name="welcome_rotate_clips">avec les clips officiels.</string>
     <string name="welcome_rotate_offline">hors ligne, grâce aux extensions.</string>
     <string name="welcome_login">Se connecter avec Spotify</string>
-    <string name="welcome_privacy">Vous vous connectez sur la page officielle de Spotify. Sonora ne voit jamais votre mot de passe.</string>
+    <string name="welcome_privacy">Vous vous connectez sur la page officielle de Spotify. Merula ne voit jamais votre mot de passe.</string>
     <string name="remove_from_liked">Retirer des Titres likés</string>
     <string name="repeat_on">Répéter : activé</string>
     <string name="repeat_one">Répéter le titre</string>
@@ -56,7 +56,7 @@
     <string name="background_playback_title">Lecture en arrière-plan</string>
     <string name="background_playback_on">L\'optimisation de la batterie est désactivée : la musique continue écran éteint.</string>
     <string name="background_playback_off">Désactive l\'optimisation de la batterie pour qu\'Android ne mette pas l\'app en pause en arrière-plan.</string>
-    <string name="background_playback_samsung">Samsung peut encore mettre Sonora en veille écran éteint. Ajoutez-le aux « Applications jamais en veille » : Réglages &gt; Batterie &gt; Limites d\'utilisation en arrière-plan.</string>
+    <string name="background_playback_samsung">Samsung peut encore mettre Merula en veille écran éteint. Ajoutez-le aux « Applications jamais en veille » : Réglages &gt; Batterie &gt; Limites d\'utilisation en arrière-plan.</string>
     <string name="background_playback_open">Ouvrir les réglages de l\'app</string>
     <plurals name="local_files_count">
         <item quantity="one">%d titre</item>
@@ -65,7 +65,7 @@
     <string name="local_files_none_subtitle">Aucun fichier audio lisible n\'a été trouvé sur cet appareil. Ils apparaîtront ici dès qu\'il y en aura.</string>
     <string name="downloads_empty_title">Téléchargez pour écouter hors connexion</string>
     <string name="downloads_empty_subtitle">Touchez Télécharger dans le menu d\'un titre, ou le bouton de téléchargement d\'un album ou d\'une playlist.</string>
-    <string name="downloads_source">Depuis votre extension de source de téléchargement, vérifié avec l\'enregistrement original. Gardé dans Sonora uniquement.</string>
+    <string name="downloads_source">Depuis votre extension de source de téléchargement, vérifié avec l\'enregistrement original. Gardé dans Merula uniquement.</string>
     <string name="downloads_source_server">Téléchargé depuis votre serveur. Conservé dans l\'application uniquement.</string>
     <string name="downloads_size">%1$s sur ce téléphone</string>
     <string name="downloads_lists">Albums et playlists</string>
@@ -84,7 +84,7 @@
     <string name="playlist_not_found">Playlist introuvable</string>
     <string name="browse_new_releases">Nouveautés</string>
     <string name="language_auto">Automatique</string>
-    <string name="language_auto_detail">La langue du téléphone quand Sonora l\'a (allemand, anglais, chinois, espagnol, français, grec, italien, polonais, portugais, russe), sinon l\'anglais</string>
+    <string name="language_auto_detail">La langue du téléphone quand Merula l\'a (allemand, anglais, chinois, espagnol, français, grec, italien, polonais, portugais, russe), sinon l\'anglais</string>
     <string name="language_partial_note">Autres langues : certains libellés restent en anglais.</string>
     <string name="restart_player_title">Redémarrer le lecteur</string>
     <string name="restart_player_detail">Si la musique ne répond plus : recharge le lecteur Spotify</string>
@@ -114,7 +114,7 @@
     <string name="about_detail">Version, communauté Discord, code source</string>
     <string name="about_github">Code source</string>
     <string name="about_github_detail">Versions, signalements et code sur GitHub</string>
-    <string name="about_free">Gratuit, open source et sans publicité. Un fork de Sonora, sous GPL-3.0.</string>
+    <string name="about_free">Gratuit, open source et sans publicité. Un fork de Merula, sous GPL-3.0.</string>
     <string name="library_reorder_hint">Maintenez une playlist, puis faites-la glisser pour la déplacer</string>
     <string name="library_reorder_reset">Revenir à l\'ordre du serveur</string>
     <string name="song_radio_failed">Impossible d\'ouvrir la radio de ce titre</string>
@@ -185,7 +185,7 @@
     <string name="track_sort_artist">Artiste</string>
     <string name="track_sort_album">Album</string>
     <string name="track_sort_duration">Durée</string>
-    <string name="setup_title">Configurer Sonora</string>
+    <string name="setup_title">Configurer Merula</string>
     <string name="setup_subtitle">Autorisez ce que vous voulez ; vous pourrez changer plus tard dans les réglages du téléphone.</string>
     <string name="setup_notifications_title">Notifications</string>
     <string name="setup_notifications_detail">Contrôles sur l\'écran verrouillé et dans les notifications</string>
@@ -197,7 +197,7 @@
     <string name="setup_battery_detail">La musique continue écran éteint</string>
     <string name="setup_enable">Autoriser</string>
     <string name="setup_continue">Continuer</string>
-    <string name="setup_intro_title">Comment marche Sonora</string>
+    <string name="setup_intro_title">Comment marche Merula</string>
     <string name="setup_intro_subtitle">Trois choses à savoir avant de commencer.</string>
     <string name="setup_intro_spotify_title">Spotify, sans les pubs</string>
     <string name="setup_intro_spotify_detail">Ton compte, tes playlists et tes likes, lus par le lecteur web de Spotify lui-même. Les comptes gratuits marchent aussi.</string>
@@ -206,16 +206,16 @@
     <string name="setup_intro_ext_title">Des extensions, si tu veux</string>
     <string name="setup_intro_ext_detail">Des modules faits par la communauté : d\'autres sources audio, des téléchargements et plus. On y revient juste après.</string>
     <string name="setup_ext_title">Extensions</string>
-    <string name="setup_ext_subtitle">Sonora marche tel quel : il lit Spotify. Les extensions sont des modules facultatifs, faits par la communauté, qui en font plus.</string>
+    <string name="setup_ext_subtitle">Merula marche tel quel : il lit Spotify. Les extensions sont des modules facultatifs, faits par la communauté, qui en font plus.</string>
     <string name="setup_ext_audio_title">D\'autres sources audio</string>
     <string name="setup_ext_audio_detail">Une extension peut lire tes titres depuis une autre source, dans la qualité qu\'elle propose.</string>
     <string name="setup_ext_download_title">Téléchargements</string>
-    <string name="setup_ext_download_detail">Pour écouter hors connexion, installe une extension de téléchargement. Les titres restent chiffrés dans Sonora.</string>
+    <string name="setup_ext_download_detail">Pour écouter hors connexion, installe une extension de téléchargement. Les titres restent chiffrés dans Merula.</string>
     <string name="setup_ext_more_title">Et plus</string>
     <string name="setup_ext_more_detail">Des sections d\'accueil, des pages et des outils ajoutés par leurs auteurs.</string>
     <string name="setup_ext_safe_title">Tu gardes la main</string>
     <string name="setup_ext_safe_detail">Avant l\'installation, elle montre ce qu\'elle peut faire. Elle redemande pour tout le reste, et tu peux la supprimer quand tu veux.</string>
-    <string name="setup_ext_where">Tu les trouves dans Paramètres, Extensions, depuis GitHub, GitLab et Codeberg. Elles sont écrites par leurs auteurs, pas par Sonora.</string>
+    <string name="setup_ext_where">Tu les trouves dans Paramètres, Extensions, depuis GitHub, GitLab et Codeberg. Elles sont écrites par leurs auteurs, pas par Merula.</string>
     <string name="setup_ext_browse">Voir les extensions</string>
     <string name="setup_ext_later">Plus tard</string>
     <string name="local_folders_button">Dossiers</string>
@@ -256,7 +256,7 @@
     <string name="setup_quality_title">Qualité du son</string>
     <string name="setup_storage_title">Téléchargements et stockage</string>
     <string name="setup_storage_subtitle">Les morceaux sont enregistrés depuis votre serveur, sur ce téléphone. Choisissez la qualité des téléchargements ; la musique téléchargée se lit hors ligne.</string>
-    <string name="setup_quality_subtitle">Choisissez comment Sonora lit et enregistre votre musique. Vous pourrez le changer plus tard dans les Réglages.</string>
+    <string name="setup_quality_subtitle">Choisissez comment Merula lit et enregistre votre musique. Vous pourrez le changer plus tard dans les Réglages.</string>
     <string name="setup_look_title">Choisissez votre style</string>
     <string name="setup_look_subtitle">Regardez l\'aperçu, puis choisissez celui qui vous plaît.</string>
     <string name="look_classic">Classique</string>
@@ -286,7 +286,7 @@
     <string name="quality_now_unknown">Pas encore connue : lancez un titre</string>
     <string name="update_downloading">Téléchargement… %1$d%%</string>
     <string name="update_installing">Installation…</string>
-    <string name="update_needs_permission">Pour mettre à jour, autorisez Sonora à installer des applications, puis revenez ici.</string>
+    <string name="update_needs_permission">Pour mettre à jour, autorisez Merula à installer des applications, puis revenez ici.</string>
     <string name="update_allow">Autoriser</string>
     <string name="update_failed">La mise à jour a échoué : %1$s</string>
     <string name="update_retry">Réessayer</string>
@@ -296,7 +296,7 @@
     <string name="settings_check_update_title">Vérifier les mises à jour maintenant</string>
     <string name="settings_check_update_detail">Cherche une version plus récente et propose de l\'installer</string>
     <string name="settings_update_checking">Vérification…</string>
-    <string name="settings_update_check_latest">Sonora est à jour</string>
+    <string name="settings_update_check_latest">Merula est à jour</string>
     <string name="settings_update_refresh">Vérifier les mises à jour</string>
     <string name="settings_update_uptodate_now">À jour (vérifié à l\'instant)</string>
     <string name="settings_update_last_checked">Dernière vérification : %1$s</string>
@@ -377,9 +377,9 @@
     <string name="share_as_image">Partager en image</string>
     <string name="settings_autoplay_title">Lecture automatique</string>
     <string name="settings_autoplay_detail">Quand votre musique se termine, continuer avec des titres similaires</string>
-    <string name="sonora_shuffle_title">Lecture aléatoire Sonora</string>
+    <string name="sonora_shuffle_title">Lecture aléatoire Merula</string>
     <string name="sonora_shuffle_detail">Aléatoire activé : une playlist, un album ou les Titres likés lit chaque morceau une fois, dans un ordre aléatoire, avant de recommencer. Désactivé : l\'ordre de la liste.</string>
-    <string name="sonora_shuffle_imposed">Spotify garde sa propre lecture aléatoire sur cette liste pour votre compte : la lecture aléatoire Sonora y est désactivée.</string>
+    <string name="sonora_shuffle_imposed">Spotify garde sa propre lecture aléatoire sur cette liste pour votre compte : la lecture aléatoire Merula y est désactivée.</string>
     <string name="settings_crossfade_title">Fondu enchaîné</string>
     <string name="settings_crossfade_detail">Les morceaux se chevauchent : la fin de l’un s’efface pendant que le suivant monte. La file passe la main en avance ; une pause ou un déplacement abandonne la fin.</string>
     <string name="settings_crossfade_off">Désactivé</string>
@@ -595,7 +595,7 @@
         <item quantity="other">%d titres seront lus ensuite</item>
     </plurals>
     <string name="queue_list_none">Aucun de ces titres ne peut être mis en file</string>
-    <string name="setup_ext_download_mornye_detail">Les téléchargements et les autres sources audio viennent des extensions. Installez Mornye à la page suivante pour télécharger des titres et écouter hors ligne. Les titres restent chiffrés dans Sonora.</string>
+    <string name="setup_ext_download_mornye_detail">Les téléchargements et les autres sources audio viennent des extensions. Installez Mornye à la page suivante pour télécharger des titres et écouter hors ligne. Les titres restent chiffrés dans Merula.</string>
     <string name="setup_ext_home">Passer à l\'accueil</string>
     <string name="show_filter_all">Ordre par défaut</string>
     <string name="show_filter_all_played">Tous les épisodes sont écoutés.</string>

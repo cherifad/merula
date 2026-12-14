@@ -1,28 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Status bar and Samsung Now Bar mark: Sonora's five bars, the same shape as the launcher's
-     monochrome layer. Same name as the engine's default icon (host-android), so the app's own
-     replaces it in the notification. -->
+<!-- Status bar and Samsung Now Bar mark: Merula's blackbird, the same shape as the
+     launcher's monochrome layer. Same name as the engine's default icon (host-android),
+     so the app's own replaces it in the notification. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
-    android:viewportWidth="24" android:viewportHeight="24">
+    android:viewportWidth="108" android:viewportHeight="108">
     <path
-        android:pathData="M6.4,10.4 L6.4,13.6"
-        android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M9.2,8.8 L9.2,15.2"
-        android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M12,6.8 L12,17.2"
-        android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M14.8,8.8 L14.8,15.2"
-        android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M17.6,10.4 L17.6,13.6"
-        android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
-        android:strokeLineCap="round" />
+        android:fillType="evenOdd"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M84,36 L73.5,32.5 C72,26 59,26 56,34 C53,42 48,50 42,56 C35,62 26,68 19,71 L23,77 C33,69 41,64 47,62 C55,64 63,63 68,57 C74,51 75,45 73.5,40.5 Z M63.8,33.5 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
 </vector>

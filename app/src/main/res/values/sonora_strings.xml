@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sonora's own texts (English default, French, Italian). -->
+<!-- Merula's own texts (English default, French, Italian). -->
 <resources>
     <string name="welcome_lead">Your music,</string>
     <string name="welcome_rotate_ads">without ads.</string>
@@ -7,7 +7,7 @@
     <string name="welcome_rotate_clips">with the official videos.</string>
     <string name="welcome_rotate_offline">offline, through extensions.</string>
     <string name="welcome_login">Log in with Spotify</string>
-    <string name="welcome_privacy">You sign in on Spotify\'s own page. Sonora never sees your password.</string>
+    <string name="welcome_privacy">You sign in on Spotify\'s own page. Merula never sees your password.</string>
     <string name="remove_from_liked">Remove from Liked Songs</string>
     <string name="repeat_on">Repeat: on</string>
     <string name="repeat_one">Repeat one</string>
@@ -57,7 +57,7 @@
     <string name="background_playback_title">Background playback</string>
     <string name="background_playback_on">Battery optimization is off: music keeps playing with the screen off.</string>
     <string name="background_playback_off">Turn off battery optimization so Android does not pause the app in the background.</string>
-    <string name="background_playback_samsung">Samsung can still put Sonora to sleep with the screen off. Add it to Never sleeping apps: Settings &gt; Battery &gt; Background usage limits.</string>
+    <string name="background_playback_samsung">Samsung can still put Merula to sleep with the screen off. Add it to Never sleeping apps: Settings &gt; Battery &gt; Background usage limits.</string>
     <string name="background_playback_open">Open app settings</string>
     <plurals name="local_files_count">
         <item quantity="one">%d track</item>
@@ -78,7 +78,7 @@
     <string name="local_files_none_subtitle">We didn\'t find any playable audio files on this device. When there are some, they\'ll show up here.</string>
     <string name="downloads_empty_title">Download to listen offline</string>
     <string name="downloads_empty_subtitle">Tap Download in a song\'s menu, or the download button of an album or playlist.</string>
-    <string name="downloads_source">From your download-source extension, checked against the original recording. Kept inside Sonora only.</string>
+    <string name="downloads_source">From your download-source extension, checked against the original recording. Kept inside Merula only.</string>
     <string name="downloads_source_server">Downloaded from your server. Kept inside the app only.</string>
     <string name="downloads_size">%1$s on this phone</string>
     <string name="downloads_lists">Albums and playlists</string>
@@ -97,8 +97,8 @@
     <string name="playlist_not_found">Playlist not found</string>
     <string name="browse_new_releases">New releases</string>
     <string name="language_auto">Automatic</string>
-    <string name="language_auto_detail">Your phone\'s language when Sonora has it (English, Chinese, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish), English otherwise</string>
-    <string name="language_partial_note">Only languages Sonora is translated into are listed.</string>
+    <string name="language_auto_detail">Your phone\'s language when Merula has it (English, Chinese, French, German, Greek, Italian, Polish, Portuguese, Russian, Spanish), English otherwise</string>
+    <string name="language_partial_note">Only languages Merula is translated into are listed.</string>
     <string name="restart_player_title">Restart the player</string>
     <string name="restart_player_detail">If the music stops responding: reloads Spotify\'s player</string>
     <string name="ad_playing">Advertisement</string>
@@ -202,7 +202,7 @@
     <string name="track_sort_artist">Artist</string>
     <string name="track_sort_album">Album</string>
     <string name="track_sort_duration">Duration</string>
-    <string name="setup_title">Set up Sonora</string>
+    <string name="setup_title">Set up Merula</string>
     <string name="setup_subtitle">Allow what you want; you can change it later in the phone settings.</string>
     <string name="setup_notifications_title">Notifications</string>
     <string name="setup_notifications_detail">Controls on the lock screen and in the notification shade</string>
@@ -215,9 +215,9 @@
     <string name="setup_enable">Allow</string>
     <string name="setup_continue">Continue</string>
     <string name="setup_upload_title">Send your own files to the server</string>
-    <string name="setup_upload_subtitle">Optional. The companion ingest service runs next to your server: run it, then connect it here and Sonora can send the music already on this phone to your library. Recommended address: %1$s</string>
+    <string name="setup_upload_subtitle">Optional. The companion ingest service runs next to your server: run it, then connect it here and Merula can send the music already on this phone to your library. Recommended address: %1$s</string>
     <string name="setup_upload_skip">Skip for now</string>
-    <string name="setup_intro_title">How Sonora works</string>
+    <string name="setup_intro_title">How Merula works</string>
     <string name="setup_intro_subtitle">Three things to know before you start.</string>
     <string name="setup_intro_spotify_title">Spotify, without the ads</string>
     <string name="setup_intro_spotify_detail">Your account, playlists and likes, played by Spotify\'s own web player. Free accounts work too.</string>
@@ -226,21 +226,21 @@
     <string name="setup_intro_ext_title">Extensions, if you want them</string>
     <string name="setup_intro_ext_detail">Add-ons made by the community: other audio sources, downloads and more. More on them in a moment.</string>
     <string name="setup_ext_title">Extensions</string>
-    <string name="setup_ext_subtitle">Sonora works as it is: it plays Spotify. Extensions are optional add-ons, made by the community, that do more.</string>
+    <string name="setup_ext_subtitle">Merula works as it is: it plays Spotify. Extensions are optional add-ons, made by the community, that do more.</string>
     <string name="setup_ext_audio_title">Other audio sources</string>
     <string name="setup_ext_audio_detail">An extension can play your songs from another source, in the quality it offers.</string>
     <string name="setup_ext_download_title">Downloads</string>
-    <string name="setup_ext_download_mornye_detail">Downloads and other audio sources come from extensions. Install Mornye on the next page to download songs and listen offline. Songs stay encrypted in Sonora.</string>
+    <string name="setup_ext_download_mornye_detail">Downloads and other audio sources come from extensions. Install Mornye on the next page to download songs and listen offline. Songs stay encrypted in Merula.</string>
     <string name="setup_ext_home">Skip to Home</string>
     <string name="player_source_spotify">Spotify · %1$s</string>
     <string name="downloads_need_source_title">Downloads need an extension</string>
     <string name="downloads_need_source_detail">Songs are downloaded by extensions. None is installed yet: open the Extensions store and install Mornye to download.</string>
-    <string name="setup_ext_download_detail">To listen offline, install a download-source extension. Songs stay encrypted in Sonora.</string>
+    <string name="setup_ext_download_detail">To listen offline, install a download-source extension. Songs stay encrypted in Merula.</string>
     <string name="setup_ext_more_title">And more</string>
     <string name="setup_ext_more_detail">Home sections, pages and tools added by their authors.</string>
     <string name="setup_ext_safe_title">You stay in control</string>
     <string name="setup_ext_safe_detail">Before you install one, it shows what it may do. It asks again for anything more, and you can remove it at any time.</string>
-    <string name="setup_ext_where">Find them in Settings, Extensions, from GitHub, GitLab and Codeberg. They are written by their authors, not by Sonora.</string>
+    <string name="setup_ext_where">Find them in Settings, Extensions, from GitHub, GitLab and Codeberg. They are written by their authors, not by Merula.</string>
     <string name="setup_ext_browse">See the extensions</string>
     <string name="setup_ext_later">Later</string>
     <string name="local_folders_button">Folders</string>
@@ -281,7 +281,7 @@
     <string name="setup_quality_title">Sound quality</string>
     <string name="setup_storage_title">Downloads and storage</string>
     <string name="setup_storage_subtitle">Songs are saved from your server, on this phone. Choose how they are saved; downloaded music plays offline.</string>
-    <string name="setup_quality_subtitle">Choose how Sonora plays and saves your music. You can change it later in Settings.</string>
+    <string name="setup_quality_subtitle">Choose how Merula plays and saves your music. You can change it later in Settings.</string>
     <string name="setup_look_title">Choose your look</string>
     <string name="setup_look_subtitle">Watch the preview, then pick the one you like.</string>
     <string name="look_classic">Classic</string>
@@ -311,7 +311,7 @@
     <string name="quality_now_unknown">Not known yet: start a song</string>
     <string name="update_downloading">Downloading… %1$d%%</string>
     <string name="update_installing">Installing…</string>
-    <string name="update_needs_permission">To update, allow Sonora to install apps, then come back here.</string>
+    <string name="update_needs_permission">To update, allow Merula to install apps, then come back here.</string>
     <string name="update_allow">Allow</string>
     <string name="update_failed">The update failed: %1$s</string>
     <string name="update_retry">Try again</string>
@@ -321,7 +321,7 @@
     <string name="settings_check_update_title">Check for updates now</string>
     <string name="settings_check_update_detail">Looks for a newer version and offers to install it</string>
     <string name="settings_update_checking">Checking…</string>
-    <string name="settings_update_check_latest">Sonora is up to date</string>
+    <string name="settings_update_check_latest">Merula is up to date</string>
     <string name="settings_update_refresh">Check for updates</string>
     <string name="settings_update_uptodate_now">Up to date (checked just now)</string>
     <string name="settings_update_last_checked">Last checked: %1$s</string>
@@ -402,9 +402,9 @@
     <string name="share_as_image">Share as image</string>
     <string name="settings_autoplay_title">Autoplay</string>
     <string name="settings_autoplay_detail">When your music ends, keep playing similar songs</string>
-    <string name="sonora_shuffle_title">Sonora shuffle</string>
+    <string name="sonora_shuffle_title">Merula shuffle</string>
     <string name="sonora_shuffle_detail">With shuffle on, a playlist, album or Liked Songs plays every song once, in a random order, before starting over. Off: the list\'s own order.</string>
-    <string name="sonora_shuffle_imposed">Spotify keeps its own shuffle on this list for your account: Sonora shuffle is off for it.</string>
+    <string name="sonora_shuffle_imposed">Spotify keeps its own shuffle on this list for your account: Merula shuffle is off for it.</string>
     <string name="settings_crossfade_title">Crossfade</string>
     <string name="settings_crossfade_detail">Songs overlap: the end of one fades out while the next fades in. The queue hands over early, and a pause or a seek drops the tail.</string>
     <string name="settings_crossfade_off">Off</string>
@@ -688,13 +688,13 @@
     <string name="upload_waiting_wifi_title">Uploads wait for Wi-Fi</string>
     <string name="upload_waiting_wifi_detail">%1$d queued · the rule lets uploads start only on an unmetered network</string>
     <string name="upload_use_mobile_data">Use mobile data</string>
-    <string name="settings_app_lock_title">Lock Sonora</string>
+    <string name="settings_app_lock_title">Lock Merula</string>
     <string name="settings_app_lock_detail">Ask for your fingerprint, face or PIN when the app comes back to the front</string>
     <string name="settings_app_lock_unavailable">Set a screen lock on the phone first</string>
-    <string name="lock_screen_title">Sonora is locked</string>
+    <string name="lock_screen_title">Merula is locked</string>
     <string name="lock_screen_detail">Unlock to get back to your music</string>
     <string name="lock_unlock">Unlock</string>
-    <string name="lock_prompt_title">Unlock Sonora</string>
+    <string name="lock_prompt_title">Unlock Merula</string>
     <string name="lock_prompt_subtitle">Your music is behind the phone\'s lock</string>
     <string name="equalizer_audio_offload">Hardware audio</string>
     <string name="equalizer_audio_offload_detail">Play the stream on the phone\'s audio chip to save battery. Off while the equalizer, volume normalization, silence skipping or a speed change is on.</string>
