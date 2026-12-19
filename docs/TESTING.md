@@ -139,7 +139,7 @@ binds to the service and walks the folders (with Navidrome on `10.0.2.2:4533`):
 
 ```bash
 ./gradlew :app:connectedDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.adlen.sonora.test.auto.AutoBrowserTest
+  -Pandroid.testInstrumentationRunnerArguments.class=com.adlen.merula.test.auto.AutoBrowserTest
 ```
 
 It checks that `PlaybackService` answers `android.media.browse.MediaBrowserService`, that the root
@@ -156,12 +156,12 @@ The phone screens have their Compose tests:
 
 ```bash
 ./gradlew :app:connectedMobileDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.package=com.adlen.sonora.test.ui
+  -Pandroid.testInstrumentationRunnerArguments.package=com.adlen.merula.test.ui
 ```
 
 ```bash
 ./gradlew :app:connectedMobileDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.adlen.sonora.test.ui.MainFlowTest
+  -Pandroid.testInstrumentationRunnerArguments.class=com.adlen.merula.test.ui.MainFlowTest
 ```
 
 Worth knowing: AGP **uninstalls the app** at the end of a `connected…AndroidTest` (the onboarding
@@ -175,7 +175,7 @@ session). Onboard once (emulator), then run:
 ```bash
 ./gradlew :app:connectedMobileDebugAndroidTest \
   -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true \
-  -Pandroid.testInstrumentationRunnerArguments.class=com.adlen.sonora.test.ui.MainFlowTest
+  -Pandroid.testInstrumentationRunnerArguments.class=com.adlen.merula.test.ui.MainFlowTest
 ```
 
 Without prior onboarding, Home and Library are tested and the album path is skipped.
@@ -214,8 +214,8 @@ Two known traps:
   starts its service once to clear that state;
 - `run-as` writes into user 0's data while the car runs as user 10: to configure the server, the
   instrumented test (`AutoBrowserTest`) does it in the right context — `adb shell am instrument -w
-  --user 10 -e class com.adlen.sonora.test.auto.AutoBrowserTest
-  com.adlen.sonora.car.dev.test/androidx.test.runner.AndroidJUnitRunner`.
+  --user 10 -e class com.adlen.merula.test.auto.AutoBrowserTest
+  com.adlen.merula.car.dev.test/androidx.test.runner.AndroidJUnitRunner`.
 
 ## Tablet without an emulator (on the phone)
 
@@ -282,7 +282,7 @@ The `Release` workflow signs the stable APKs from a `vX.Y.Z` tag on `main`.
 
 ## Contract against a real server
 
-`tools/server_contract.py` queries the endpoints Sonora uses and exits with an error when a
+`tools/server_contract.py` queries the endpoints Merula uses and exits with an error when a
 required endpoint does not answer `status: ok`:
 
 ```bash
@@ -315,12 +315,12 @@ adb -s emulator-5556 install -r wear/build/outputs/apk/debug/wear-debug.apk
 ```
 
 For a capture without a paired phone (debug build):
-`adb shell am start -n com.adlen.sonora.wear/.MainActivity --ez demo true`.
+`adb shell am start -n com.adlen.merula.wear/.MainActivity --ez demo true`.
 The real link (Data Layer) needs a paired phone and watch: the companion reads the state published
 by the phone and sends the commands back.
 
 **Phone plugged into the PC (Windows adb)**: WSL cannot see USB, so
-`ADB=/mnt/c/platform-tools/adb.exe` and `tools/sonora-cli` remain usable. To tap an element without
+`ADB=/mnt/c/platform-tools/adb.exe` and `tools/merula-cli` remain usable. To tap an element without
 guessing coordinates: `ADB=… tools/adb-tap.sh "Albums"` (the visible text).
 
 **Screenshot library**: the test album is not enough to fill the screens.
@@ -336,17 +336,17 @@ Then a `startScan` on the server before relaunching the app.
 
 **Tablet captures** (blog/README): on `jellyfin_tablet`, open an album — the page must switch to two
 panes (cover and buttons on the left, tracks on the right) — then capture Home, the album and the
-player; the images go to `docs/screenshots/sonora/tablet-*.png`.
+player; the images go to `docs/screenshots/merula/tablet-*.png`.
 
-**App lock**: add a fingerprint on the emulator (Settings → Security), enable "Lock Sonora"
+**App lock**: add a fingerprint on the emulator (Settings → Security), enable "Lock Merula"
 (Settings → App), leave and come back: the lock asks for the fingerprint, and appears neither on
 rotation nor in picture-in-picture.
 
-- **Quick Settings tile**: add the Sonora tile, play/pause, the state follows the player.
+- **Quick Settings tile**: add the Merula tile, play/pause, the state follows the player.
 - **Widget**: add the 4x1 widget, check cover/title/artist, previous/play/next and the shuffle
   button.
 - **Encrypted credentials**: after configuration,
-  `adb shell run-as com.adlen.sonora.dev ls shared_prefs` must show `subsonic_secure.xml` and no
+  `adb shell run-as com.adlen.merula.dev ls shared_prefs` must show `subsonic_secure.xml` and no
   cleartext `subsonic.xml`.
 - **Update**: install the previous release, configure the server and download an album, then install
   the new APK over it; settings, queue and downloads must survive.

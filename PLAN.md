@@ -1,4 +1,4 @@
-# PLAN — Sonora: finish the Subsonic client, retire the fork's names
+# PLAN — Merula: finish the Subsonic client, retire the fork's names
 
 This file is the single source of truth for the work. Every task is a checkbox; every
 completed task gets a line in the **Progress log** at the bottom with its commit. Work
@@ -15,7 +15,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 2. Add the features that make it a real daily client (discovery, ReplayGain, offline sync,
    server extras, platform surfaces).
 3. Replace the fork's internal names (`app.myspoti`, `com.music.spotui`, `MyspotiApi`,
-   `MyspotiApplication`, …) with Sonora names. Keep the Myspoti/Spotui **attribution** in
+   `MyspotiApplication`, …) with Merula names. Keep the Myspoti/Spotui **attribution** in
    `README.md`, `THIRD_PARTY_NOTICES.md`, `LICENSE` and `docs/upstream/`.
 4. Put a bug-control system in place so the next features cannot silently regress.
 
@@ -51,16 +51,17 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 ## Phase 1 — Rename: remove the fork's internal names
 
 The attribution stays in docs. Everything the compiler, the manifest, the resources and the
-tools see becomes Sonora.
+tools see becomes Merula. This phase ran in November under the name Sonora; Phase 16 replaced
+that name, so the mapping below is the final one.
 
 ### 1.1 Package and directory mapping
 
 | Old | New |
 |---|---|
-| `app.myspoti` (engine, api, subsonic, host, spotify, extensions) | `com.adlen.sonora` |
-| `com.music.spotui` (app UI, data, di, cast, connect, video, widget, cli) | `com.adlen.sonora.app` |
-| `com.myspoti` (androidTest) | `com.adlen.sonora.test` |
-| `app/myspoti/extensions` resources | `com/adlen/sonora/extensions` |
+| `app.myspoti` (engine, api, subsonic, host, spotify, extensions) | `com.adlen.merula` |
+| `com.music.spotui` (app UI, data, di, cast, connect, video, widget, cli) | `com.adlen.merula.app` |
+| `com.myspoti` (androidTest) | `com.adlen.merula.test` |
+| `app/myspoti/extensions` resources | `com/adlen/merula/extensions` |
 
 - [x] `git mv` every source root (main/test/debug/androidTest, all modules).
 - [x] Replace package declarations, imports and fully-qualified names.
@@ -68,22 +69,21 @@ tools see becomes Sonora.
 - [x] Update `AndroidManifest.xml` files (`application`, activities, services, receivers,
       providers, custom actions).
 - [x] Update `app/proguard-rules.pro` keep rules.
-- [x] Update `settings.gradle.kts` `rootProject.name` to `Sonora`.
+- [x] Update `settings.gradle.kts` `rootProject.name` to `Merula`.
 
 ### 1.2 Class and file names
 
-- [x] `MyspotiApplication` → `SonoraApplication`
-- [x] `MyspotiRuntime` → `SonoraRuntime`
-- [x] `MyspotiApi` → `SonoraApi` (and every receiver/import in `extensions`)
-- [x] `myspoti_shuffle_*` string keys → `sonora_shuffle_*` in every `values-*`
-- [x] `res/values/myspoti_strings.xml` → `res/values/sonora_strings.xml`
-- [x] `tools/myspoti-cli` → `tools/sonora-cli` (and its own help text)
+- [x] `MyspotiApplication` → `MerulaApplication`
+- [x] `MyspotiRuntime` → `MerulaRuntime`
+- [x] `MyspotiApi` → `MerulaApi` (and every receiver/import in `extensions`)
+- [x] `myspoti_shuffle_*` string keys → `merula_shuffle_*` in every `values-*`
+- [x] `res/values/myspoti_strings.xml` → `res/values/merula_strings.xml`
+- [x] `tools/myspoti-cli` → `tools/merula-cli` (and its own help text)
 - [x] `extensions-cli` `applicationName` `myspoti-ext` → `sonora-ext`
 - [x] `host-cdp` property `myspoti.cdp` → `sonora.cdp`
-- [x] Build-time env vars: prefer `SONORA_*`, keep reading `MYSPOTI_*` as a fallback so CI
-      secrets keep working (`UPDATE_REPO`, `KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
-      `KEY_PASSWORD`).
-- [x] One-time prefs migration: copy `myspoti_prefs` to `sonora_prefs` on first start.
+- [x] Build-time env vars: `MERULA_*`, falling back to `MYSPOTI_*`, so the CI secrets keep
+      working (`UPDATE_REPO`, `KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
+- [x] One-time prefs migration: copy `myspoti_prefs` to `merula_prefs` on first start.
 
 ### 1.3 Deliberate exceptions (do not rename)
 
@@ -339,12 +339,58 @@ report arrives with the server facts needed to reproduce it.
 
 ---
 
+## Phase 16 — Rename to Merula (the old name was taken)
+
+"Sonora" is already the name of a music client: `sonorahq/sonora` (Rust, GPL-3.0, Subsonic and
+Navidrome in its topics, 3.7k★, packaged in Snap/AUR/Flathub/WinGet, created 2026-08-03) and
+two Play listings (*Sonora: Music Player*, *Sonora: Offline Music Player*). Its mark — five
+symmetric rounded bars — was ours too, drawn here independently on 2026-11-05 but
+indistinguishable beside the same word. Renaming before a Play listing is what kept this
+cheap: no listing, no install base, no name a stranger already owns.
+
+The app is now **Merula** (a blackbird) — `com.adlen.merula`, `cherifad/merula`, Merula's
+blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
+`docs/CHANGELOG-full.md` keep that name as written.
+
+### 16.1 The visible rename (done)
+
+- [x] `app_name`, `wear_app_name` and the debug label say Merula, in every locale.
+- [x] Every user-visible string that said Sonora says Merula (16 locales, dialogue copy,
+      share card, welcome wordmark, diagnostic report, DroppedNeedle token label).
+- [x] New mark: a blackbird, in the launcher (default + four accent variants, dark tile),
+      themed monochrome layer, notification icon, splash, About sheet and `site/favicon.svg`.
+      The five bars and the leftover Myspoti wave in the accent icons are both gone.
+
+### 16.2 The ids and identifiers (done)
+
+- [x] `applicationId` / namespaces `com.adlen.merula.*`, all modules and the 16 old
+      `com/adlen/merula` package directories. The old package is a different app: a Sonora
+      install cannot upgrade into Merula, and its data is unreachable by design — users
+      uninstall and install again.
+- [x] Identifiers that only a developer or a server sees: `MerulaRuntime`, `Theme.Merula`,
+      `merula_strings.xml`, `merula_ic_notification`, `merula_shuffle_*`, the `Merula` and
+      `MerulaCli` log tags, `c=Merula` in the Subsonic auth, `merula_prefs`, the Wear paths,
+      the wake locks, the release asset names and the encrypted-prefs aliases
+      (`merula_subsonic`, `merula_upload`, `merula_droppedneedle`).
+- [x] `tools/merula-cli`, with the references in the code and `docs/cli.md`.
+
+### 16.3 The addresses (done)
+
+- [x] `cherifad/merula`, `ghcr.io/cherifad/merula-ingest`, `cherifad.github.io/merula`,
+      `docs/screenshots/merula`, the Discord release bot and the logo it announces (a real
+      file in `docs/brand/`), the Go module `merula-ingest` and its `.merula-ingest` state
+      directory, and the README/ROADMAP/PORTING/TESTING text.
+- [ ] Rename the repository on GitHub itself (`gh repo rename merula`): every new URL depends
+      on it, and the old ones redirect from there on.
+
+---
+
 ## Progress log
 
 | Date | Phase | What landed | Commit |
 |---|---|---|---|
 | 2026-11-06 | 0 | `PLAN.md` created; JVM tests green; debug APKs build (115 MB each, unminified) | `docs(plan)` |
-| 2026-11-06 | 1 | Packages, classes, resources, manifests, tools and tests renamed to Sonora; prefs migration added; attribution kept in docs and license headers | `refactor(rename)!` |
+| 2026-11-06 | 1 | Packages, classes, resources, manifests, tools and tests renamed to the fork's own name (later replaced by Merula in Phase 16); prefs migration added; attribution kept in docs and license headers | `refactor(rename)!` |
 | 2026-11-06 | 2 | Typed Subsonic failures, cached capability probe, precise setup errors, optional-call cache, API-key auth; 8 new contract tests | `feat(subsonic)` |
 | 2026-11-06 | 3 | Server-side album/search paging, 30 s caches for artists/playlists/starred/playlist tracks, 5 paging tests | `fix(subsonic)` |
 | 2026-11-06 | 4 | Genre albums/songs, playlist search, rating backend + `Track.rating`, 5 browse tests | `feat(subsonic)` |
@@ -383,7 +429,7 @@ report arrives with the server facts needed to reproduce it.
 | 2026-11-08 | 10 | Server rows that need admin rights are hidden for non-admin users | `feat(auth)` |
 | 2026-11-09 | 9 | Profile shows listening stats directly; Spotify profile relics dropped | `feat(profile)` |
 | 2026-11-13 | 1 | Device pass on the phone emulator (Home, album, playback, Settings) and the R8 release build | `test(device)` |
-| 2026-11-13 | 1 | Media notification and download notification use Sonora's bars; the Myspoti wave leaves the APK | `fix(ui)` |
+| 2026-11-13 | 1 | Media notification and download notification use Merula's bars; the Myspoti wave leaves the APK | `fix(ui)` |
 | 2026-11-13 | 6 | Crossfade on streamed albums: shared `CrossfadeRamp`, second player for the outgoing tail, pause/seek/skip safety | `feat(subsonic)` |
 | 2026-11-13 | 6 | Stream buffering: tuned load control, 256 MB disk cache, Wi-Fi-only warm-up of the next song | `feat(subsonic)` |
 | 2026-11-13 | 13 | Upload step in the real onboarding (`SetupScreen`), offered once per install | `feat(setup)` |
@@ -451,6 +497,10 @@ report arrives with the server facts needed to reproduce it.
 | 2026-12-10 | 15 | Phase 15 records the parked features with their unblockers (album missing tracks, native upload, notifications, auto-download, upgrades check, standalone polish) | `docs(plan)` |
 | 2026-12-10 | — | One chip per look: artist releases and Recap use the shared capsules; every filter chip is a capsule, 8 dp apart, ≥48 dp wide, on the look's height | `refactor(ui)` |
 | 2026-12-10 | — | `v1.7.0` stable released from `main` at `887180b`; signed APK 18,049,736 bytes, curated notes in `docs/releases/1.7.0.md` | release |
+| 2026-12-11 | — | English/French product site in `site/` with the Pages workflow; device-framed screenshots, self-hosted Geist, direct APK link | `feat(site)` |
+| 2026-12-14 | 16 | The name Merula is already a music client (`sonorahq/sonora`, two Play listings) and its five-bar mark was shared: app now says Merula everywhere a user reads it, with a blackbird mark (launcher, accents, monochrome, notification, splash, About, favicon) | `refactor(brand)` |
+| 2026-12-14 | 16 | Package ids, namespaces, classes, resource names, prefs, log tags, `c=Merula`, release asset names and the CLI tool are Merula; the old package cannot upgrade, so a Merula install is replaced by a fresh one | `refactor(rename)!` |
+| 2026-12-19 | 16 | Finished the sweep: `merula_subsonic` for the Subsonic prefs key, no 1.x `sonora-` asset fallback in the updater, `merula-*` workflow artifacts, and `MERULA_*`/`MYSPOTI_*` as the only env fallbacks | `refactor(rename)` |
 
 ## Decisions and risks
 
@@ -458,8 +508,8 @@ report arrives with the server facts needed to reproduce it.
   sweep and keeps later diffs readable.
 - **Extension wire names stay.** `myspoti.spotify.*` / `myspoti.attest` are protocol
   identifiers; renaming them is a compatibility break, not a cosmetic change.
-- **CI secrets stay compatible.** The build reads `SONORA_*` first and falls back to
-  `MYSPOTI_*` so existing repository secrets keep working.
+- **CI secrets stay compatible.** The build reads `MERULA_*`, then `MYSPOTI_*` so existing
+  repository secrets keep working; the workflows still export the old names.
 - **Capability probe is the keystone.** It turns silent `runCatching` fallbacks into
   explicit, testable behaviour.
 

@@ -6,11 +6,11 @@ plugins {
 // The Wear companion: it shows what the phone is playing and drives it. No playback of its own,
 // so no audio permissions and no foreground service — the phone keeps the music.
 android {
-    namespace = "com.adlen.sonora.wear"
+    namespace = "com.adlen.merula.wear"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.adlen.sonora.wear"
+        applicationId = "com.adlen.merula.wear"
         minSdk = 30
         targetSdk = 36
         versionCode = 1

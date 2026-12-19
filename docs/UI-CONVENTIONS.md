@@ -1,6 +1,6 @@
 # UI conventions
 
-Sonora has **two looks** — Classic and Immersive — and each owns its colours, type, shapes and
+Merula has **two looks** — Classic and Immersive — and each owns its colours, type, shapes and
 spacing. A screen must be built from the look it is drawn in. Mixing Material defaults into the
 Immersive look (or raw padding values into either) is the most common source of "it looks
 broken" reports. These rules exist because it happened.

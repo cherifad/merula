@@ -1,32 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sonora launcher mark: five rounded bars, the level meter of a player
+<!-- Merula launcher mark: a blackbird, the bird that sings the library
      (adaptive-icon safe zone: x 21–87, y 21–87). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path
-        android:pathData="M37,48 L37,60"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M47,42 L47,66"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M57,34 L57,74"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M67,42 L67,66"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M77,48 L77,60"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="7"
-        android:strokeLineCap="round" />
+        <path
+            android:fillType="evenOdd"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M84,36 L73.5,32.5 C72,26 59,26 56,34 C53,42 48,50 42,56 C35,62 26,68 19,71 L23,77 C33,69 41,64 47,62 C55,64 63,63 68,57 C74,51 75,45 73.5,40.5 Z M63.8,33.5 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
 </vector>

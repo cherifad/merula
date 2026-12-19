@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opens the Android Automotive OS media app on Sonora's media browser service.
+# Opens the Android Automotive OS media app on Merula's media browser service.
 # Run it with the car emulator (jellyfin_car) booted and the automotive APK installed:
 #
 #   tools/emulator.sh jellyfin_car
@@ -13,12 +13,12 @@ set -euo pipefail
 SDK=${ANDROID_HOME:-$HOME/android-sdk}
 ADB=$SDK/platform-tools/adb
 SERIAL=${SERIAL:-emulator-5554}
-PKG=${CAR_PKG:-com.adlen.sonora.car.dev}
-COMPONENT="$PKG/com.adlen.sonora.host.android.PlaybackService"
+PKG=${CAR_PKG:-com.adlen.merula.car.dev}
+COMPONENT="$PKG/com.adlen.merula.host.android.PlaybackService"
 
 # The app must not be in the "stopped" state (a package with no launcher starts that way, and
 # the media host ignores stopped packages). Starting its playback service once is enough.
-"$ADB" -s "$SERIAL" shell am start-foreground-service -n "$PKG/com.adlen.sonora.host.android.PlaybackService" >/dev/null 2>&1 || true
+"$ADB" -s "$SERIAL" shell am start-foreground-service -n "$PKG/com.adlen.merula.host.android.PlaybackService" >/dev/null 2>&1 || true
 
 "$ADB" -s "$SERIAL" shell am start \
   -n com.android.car.media/.MediaDispatcherActivity \

@@ -28,7 +28,7 @@ func NewMusicBrainz(base, userAgent string) *MusicBrainz {
 		base = "https://musicbrainz.org/ws/2"
 	}
 	if userAgent == "" {
-		userAgent = "sonora-ingest/1.0 (https://github.com/cherifad/sonora)"
+		userAgent = "merula-ingest/1.0 (https://github.com/cherifad/merula)"
 	}
 	return &MusicBrainz{
 		base:      strings.TrimRight(base, "/"),

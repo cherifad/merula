@@ -10,7 +10,7 @@
     <string name="droppedneedle_link_none">Not connected</string>
     <string name="droppedneedle_link_connected">Connected as %1$s</string>
     <string name="droppedneedle_link_expires">Token valid until %1$s</string>
-    <string name="droppedneedle_link_intro">Sign in once to request music. The app keeps a token named “Sonora on Android”, never your password, and you can revoke it in DroppedNeedle.</string>
+    <string name="droppedneedle_link_intro">Sign in once to request music. The app keeps a token named “Merula on Android”, never your password, and you can revoke it in DroppedNeedle.</string>
     <string name="droppedneedle_server">Server address</string>
     <string name="droppedneedle_username">Username</string>
     <string name="droppedneedle_password">Password</string>

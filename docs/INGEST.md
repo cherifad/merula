@@ -1,17 +1,17 @@
 # Local library upload (companion ingest)
 
-> **Early version.** Uploads ship from Sonora 1.5.0 as a first cut. The flow works end to end
+> **Early version.** Uploads ship from Merula 1.5.0 as a first cut. The flow works end to end
 > (upload, dedup, scan, delete-local), but the ingest API, its state file and the app screens
 > can still change between releases. Treat it as a personal-server feature, not a hosted
 > service, and keep a copy of the ingest state if the library matters.
 
 Navidrome and Jellyfin have no Subsonic upload endpoint: Navidrome does not accept uploads by
-design, and Jellyfin expects files to appear in a scanned folder. Sonora therefore ships a
+design, and Jellyfin expects files to appear in a scanned folder. Merula therefore ships a
 small companion service, [`ingest/`](../ingest/), that writes into the music folder the server
 already scans, then asks the server to scan again.
 
 ```
-Sonora (phone)                ingest service                Navidrome / Jellyfin
+Merula (phone)                ingest service                Navidrome / Jellyfin
      │                              │                              │
      │ POST /auth/exchange          │                              │
      │ {u,t,s} or {apiKey}          │  ping (proves the login)     │
@@ -29,7 +29,7 @@ send to the server (or its OpenSubsonic API key), and the service only forwards 
 
 ## Before you start
 
-- A music server Sonora already connects to (Navidrome or Jellyfin + Subfin).
+- A music server Merula already connects to (Navidrome or Jellyfin + Subfin).
 - The music folder the server scans, writable by the ingest container.
 - A Subsonic/Subfin account the ingest may use for `startScan` and `search3` (a dedicated
   account is better; it does not need admin beyond scanning).
@@ -49,7 +49,7 @@ docker compose up -d
 
 The scanned library lives in `./music/navidrome`; test fixtures can stay in `./music`. The
 ingest writes to `./music/navidrome` and keeps its dedup state in
-`./music/navidrome/.sonora-ingest/state.json`.
+`./music/navidrome/.merula-ingest/state.json`.
 
 Check it:
 
@@ -63,10 +63,10 @@ validation runs. A local `go run .` without ffmpeg falls back to the duration th
 The service is also published as a multi-arch image (`linux/amd64`, `linux/arm64`):
 
 ```bash
-docker pull ghcr.io/cherifad/sonora-ingest:latest
+docker pull ghcr.io/cherifad/merula-ingest:latest
 ```
 
-Release tags publish the matching version (`ghcr.io/cherifad/sonora-ingest:1.5.0`) and
+Release tags publish the matching version (`ghcr.io/cherifad/merula-ingest:1.5.0`) and
 `latest`. Compose uses the published image by default; uncomment `build: .` in
 [`ingest/docker-compose.yml`](../ingest/docker-compose.yml) to build from source instead.
 
@@ -202,7 +202,7 @@ dialog is capped at 2000 files per request.
 | `ALLOWED_USERS` | all | Comma-separated Subsonic usernames allowed to exchange a token |
 | `PORT` | `8088` | HTTP port |
 | `LIBRARY_PATH` | `/music` | Folder the music server scans |
-| `INCOMING_PATH` | `$LIBRARY_PATH/.sonora-ingest` | Temporary files and state |
+| `INCOMING_PATH` | `$LIBRARY_PATH/.merula-ingest` | Temporary files and state |
 | `STATE_PATH` | `$INCOMING_PATH/state.json` | Dedup state (JSON) |
 | `SERVER_TYPE` | `navidrome` | `navidrome` or `jellyfin` |
 | `SCAN_URL` | — | Server base URL used to trigger the scan |
@@ -217,7 +217,7 @@ dialog is capped at 2000 files per request.
 | `ACOUSTID_API_KEY` | — | AcoustID key: check the audio itself, not only its tags |
 | `ACOUSTID_MIN_SCORE` | `0.6` | Below this AcoustID score, the answer is ignored |
 | `MUSICBRAINZ_URL` | `https://musicbrainz.org/ws/2` | MusicBrainz API base |
-| `MUSICBRAINZ_USER_AGENT` | `sonora-ingest/1.0 (…)` | User-Agent MusicBrainz requires |
+| `MUSICBRAINZ_USER_AGENT` | `merula-ingest/1.0 (…)` | User-Agent MusicBrainz requires |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
 | `LOG_FORMAT` | `text` | `text` for people, `json` for a log collector |
 

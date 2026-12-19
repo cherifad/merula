@@ -23,7 +23,7 @@ func TestMusicBrainzAcceptsAKnownRecording(t *testing.T) {
 	}))
 	defer fake.Close()
 
-	mb := NewMusicBrainz(fake.URL, "sonora-test/1.0")
+	mb := NewMusicBrainz(fake.URL, "merula-test/1.0")
 	err := mb.Verify(context.Background(), Metadata{Title: "Golden Hour", Artist: "Mira Sol", DurationMs: 214000})
 	if err != nil {
 		t.Fatal(err)
@@ -37,7 +37,7 @@ func TestMusicBrainzRefusesAnUnknownRecording(t *testing.T) {
 	}))
 	defer fake.Close()
 
-	mb := NewMusicBrainz(fake.URL, "sonora-test/1.0")
+	mb := NewMusicBrainz(fake.URL, "merula-test/1.0")
 	err := mb.Verify(context.Background(), Metadata{Title: "Made Up", Artist: "Nobody", DurationMs: 180000})
 	if err == nil {
 		t.Fatal("unknown recording accepted")
@@ -53,7 +53,7 @@ func TestMusicBrainzRefusesAWrongDuration(t *testing.T) {
 	}))
 	defer fake.Close()
 
-	mb := NewMusicBrainz(fake.URL, "sonora-test/1.0")
+	mb := NewMusicBrainz(fake.URL, "merula-test/1.0")
 	err := mb.Verify(context.Background(), Metadata{Title: "Golden Hour", Artist: "Mira Sol", DurationMs: 100000})
 	if err == nil {
 		t.Fatal("wrong duration accepted")

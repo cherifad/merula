@@ -74,7 +74,7 @@ func main() {
 		os.Exit(1)
 	}
 	if cfg.IncomingPath == "" {
-		cfg.IncomingPath = filepath.Join(cfg.LibraryPath, ".sonora-ingest")
+		cfg.IncomingPath = filepath.Join(cfg.LibraryPath, ".merula-ingest")
 	}
 	if cfg.StatePath == "" {
 		cfg.StatePath = filepath.Join(cfg.IncomingPath, "state.json")
@@ -139,7 +139,7 @@ func main() {
 		Handler:           logger.Middleware(mux),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
-	logger.Info("sonora-ingest starting",
+	logger.Info("merula-ingest starting",
 		"version", 1,
 		"port", cfg.Port,
 		"library", cfg.LibraryPath,

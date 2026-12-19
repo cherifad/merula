@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a Subsonic/OpenSubsonic server against the endpoints Sonora uses.
+"""Check a Subsonic/OpenSubsonic server against the endpoints Merula uses.
 
   tools/server_contract.py --url http://10.0.2.2:4533 --user admin --password secret
   tools/server_contract.py --url https://music.example --user me --api-key ...
@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 
 API_VERSION = "1.16.1"
-CLIENT = "Sonora"
+CLIENT = "Merula"
 
 REQUIRED = [
     ("ping", {}),

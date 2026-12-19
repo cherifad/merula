@@ -36,7 +36,7 @@ reverse-proxy sub-paths survive.
 The v3 API needs a session **bearer** token; an OpenSubsonic app-password does not work on it.
 The app signs in once with the account's username and password
 (`POST /api/v3/auth/login` with `"transport": "bearer"`), then immediately mints a **named
-companion token** (`POST /api/v3/auth/device-sessions`, label `Sonora on Android`):
+companion token** (`POST /api/v3/auth/device-sessions`, label `Merula on Android`):
 
 - the password is used once and never stored;
 - the token is revocable from DroppedNeedle's Profile › Sessions list;

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Merula">
+  <defs>
+    <linearGradient id="g" x1="10" y1="6" x2="98" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5A8C"/>
+      <stop offset=".55" stop-color="#FF4F7B"/>
+      <stop offset="1" stop-color="#FF9A5C"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#g)"/>
+  <path fill="#fff" fill-rule="evenodd" d="M84,36 L73.5,32.5 C72,26 59,26 56,34 C53,42 48,50 42,56 C35,62 26,68 19,71 L23,77 C33,69 41,64 47,62 C55,64 63,63 68,57 C74,51 75,45 73.5,40.5 Z M63.8,33.5 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0"/>
+</svg>

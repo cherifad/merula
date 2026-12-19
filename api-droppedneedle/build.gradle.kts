@@ -1,4 +1,4 @@
-// The DroppedNeedle v3 REST API for Sonora: music requests, not playback. GPL-3.0.
+// The DroppedNeedle v3 REST API for Merula: music requests, not playback. GPL-3.0.
 // The module deliberately holds no UI and no playback code: the Subsonic client keeps playing,
 // and a request made here lands in the same library later.
 plugins {
@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.adlen.sonora.droppedneedle"
+    namespace = "com.adlen.merula.droppedneedle"
     compileSdk = 37
 
     defaultConfig {

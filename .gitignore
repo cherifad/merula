@@ -50,4 +50,11 @@ tools/qa-results/
 ingest/music/
 .agents/
 skills-lock.json
-ingest/sonora-ingest
+ingest/merula-ingest
+
+# Hallmark render artefacts
+.hallmark/
+site/.hallmark/
+
+# Local design-review notes
+.unslop-anything/

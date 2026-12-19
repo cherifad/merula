@@ -1,10 +1,10 @@
-# sonora-ingest
+# merula-ingest
 
-A small companion service for Sonora. It lets the phone **upload local music into a
+A small companion service for Merula. It lets the phone **upload local music into a
 Navidrome or Jellyfin library**, which neither server accepts through the Subsonic API:
 Navidrome has no upload by design, and Jellyfin expects files in a scanned folder.
 
-> Early version: the API and state file may still change between Sonora releases. The
+> Early version: the API and state file may still change between Merula releases. The
 > user-facing guide, including security, dedup rules and known limits, is
 > [`docs/INGEST.md`](../docs/INGEST.md).
 
@@ -24,7 +24,7 @@ access to the library — that is this service.
 
 ## Quick start (Navidrome)
 
-The image is published on GHCR: `ghcr.io/cherifad/sonora-ingest` (`linux/amd64` and
+The image is published on GHCR: `ghcr.io/cherifad/merula-ingest` (`linux/amd64` and
 `linux/arm64`). Compose pulls it, so no Go toolchain is needed.
 
 1. Create the Navidrome admin user first (its web UI), and a music folder shared by both
@@ -40,24 +40,24 @@ The image is published on GHCR: `ghcr.io/cherifad/sonora-ingest` (`linux/amd64` 
    ```bash
    curl -H "Authorization: Bearer $INGEST_TOKEN" http://localhost:8088/health
    ```
-5. In Sonora, Settings → Server upload: enter the URL `http://<host>:8088` and press
+5. In Merula, Settings → Server upload: enter the URL `http://<host>:8088` and press
    **Connect**. The app proves the Subsonic account it already uses and stores the token the
    ingest issues; nothing to copy. `$INGEST_TOKEN` stays for curl and admin use.
 
 Without Compose:
 
 ```bash
-docker run -d --name sonora-ingest -p 8088:8088 \
+docker run -d --name merula-ingest -p 8088:8088 \
   -v /path/to/music:/music \
   -e TOKEN="$INGEST_TOKEN" \
   -e LIBRARY_PATH=/music \
   -e SCAN_URL=http://navidrome:4533 \
   -e SCAN_USER=admin -e SCAN_PASSWORD="$NAVIDROME_PASSWORD" \
-  ghcr.io/cherifad/sonora-ingest:latest
+  ghcr.io/cherifad/merula-ingest:latest
 ```
 
 To build the image from this checkout instead, uncomment `build: .` in the Compose file (or
-`docker build -t ghcr.io/cherifad/sonora-ingest:latest .`).
+`docker build -t ghcr.io/cherifad/merula-ingest:latest .`).
 
 For Jellyfin:
 
@@ -81,7 +81,7 @@ environment:
 | `ALLOWED_USERS` | all | Comma-separated Subsonic usernames allowed to exchange a token |
 | `PORT` | `8088` | HTTP port |
 | `LIBRARY_PATH` | `/music` | Folder the music server scans |
-| `INCOMING_PATH` | `$LIBRARY_PATH/.sonora-ingest` | Temporary files and state |
+| `INCOMING_PATH` | `$LIBRARY_PATH/.merula-ingest` | Temporary files and state |
 | `STATE_PATH` | `$INCOMING_PATH/state.json` | Dedup state (JSON) |
 | `SERVER_TYPE` | `navidrome` | `navidrome` or `jellyfin` |
 | `SCAN_URL` | — | Server base URL used to trigger the scan |
@@ -96,7 +96,7 @@ environment:
 | `ACOUSTID_API_KEY` | — | AcoustID key: check the audio itself, not only its tags |
 | `ACOUSTID_MIN_SCORE` | `0.6` | Below this AcoustID score, the answer is ignored |
 | `MUSICBRAINZ_URL` | `https://musicbrainz.org/ws/2` | MusicBrainz API base |
-| `MUSICBRAINZ_USER_AGENT` | `sonora-ingest/1.0 (…)` | User-Agent MusicBrainz requires |
+| `MUSICBRAINZ_USER_AGENT` | `merula-ingest/1.0 (…)` | User-Agent MusicBrainz requires |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
 | `LOG_FORMAT` | `text` | `text` for people, `json` for a log collector |
 
@@ -239,8 +239,8 @@ go test ./...
 End-to-end, against a running service with a writable library:
 
 ```bash
-TOKEN=test LIBRARY_PATH=/tmp/sonora-music INCOMING_PATH=/tmp/sonora-in \
-  /tmp/sonora-ingest &
+TOKEN=test LIBRARY_PATH=/tmp/merula-music INCOMING_PATH=/tmp/merula-in \
+  /tmp/merula-ingest &
 INGEST_URL=http://127.0.0.1:8088 INGEST_TOKEN=test python3 e2e_test.py
 ```
 
