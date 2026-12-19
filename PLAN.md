@@ -363,8 +363,8 @@ blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
 
 ### 16.2 The ids and identifiers (done)
 
-- [x] `applicationId` / namespaces `com.adlen.merula.*`, all modules and the 16 old
-      `com/adlen/merula` package directories. The old package is a different app: a Sonora
+- [x] `applicationId` / namespaces `com.adlen.merula.*`, all modules, and the 16
+      `com/adlen/sonora` package directories moved to `com/adlen/merula`. The old package is a different app: a Sonora
       install cannot upgrade into Merula, and its data is unreachable by design — users
       uninstall and install again.
 - [x] Identifiers that only a developer or a server sees: `MerulaRuntime`, `Theme.Merula`,
@@ -380,8 +380,8 @@ blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
       `docs/screenshots/merula`, the Discord release bot and the logo it announces (a real
       file in `docs/brand/`), the Go module `merula-ingest` and its `.merula-ingest` state
       directory, and the README/ROADMAP/PORTING/TESTING text.
-- [ ] Rename the repository on GitHub itself (`gh repo rename merula`): every new URL depends
-      on it, and the old ones redirect from there on.
+- [x] Renamed the repository on GitHub itself (`gh repo rename merula`, 2026-12-19); the new
+      URLs went live and the old repo URLs redirect.
 
 ---
 
@@ -498,9 +498,10 @@ blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
 | 2026-12-10 | — | One chip per look: artist releases and Recap use the shared capsules; every filter chip is a capsule, 8 dp apart, ≥48 dp wide, on the look's height | `refactor(ui)` |
 | 2026-12-10 | — | `v1.7.0` stable released from `main` at `887180b`; signed APK 18,049,736 bytes, curated notes in `docs/releases/1.7.0.md` | release |
 | 2026-12-11 | — | English/French product site in `site/` with the Pages workflow; device-framed screenshots, self-hosted Geist, direct APK link | `feat(site)` |
-| 2026-12-14 | 16 | The name Merula is already a music client (`sonorahq/sonora`, two Play listings) and its five-bar mark was shared: app now says Merula everywhere a user reads it, with a blackbird mark (launcher, accents, monochrome, notification, splash, About, favicon) | `refactor(brand)` |
-| 2026-12-14 | 16 | Package ids, namespaces, classes, resource names, prefs, log tags, `c=Merula`, release asset names and the CLI tool are Merula; the old package cannot upgrade, so a Merula install is replaced by a fresh one | `refactor(rename)!` |
+| 2026-12-14 | 16 | The name Sonora is already a music client (`sonorahq/sonora`, two Play listings) and its five-bar mark was shared: app now says Merula everywhere a user reads it, with a blackbird mark (launcher, accents, monochrome, notification, splash, About, favicon) | `refactor(brand)` |
+| 2026-12-14 | 16 | Package ids, namespaces, classes, resource names, prefs, log tags, `c=Merula`, release asset names and the CLI tool are Merula; the old package cannot upgrade, so a Sonora install is replaced by a fresh one | `refactor(rename)!` |
 | 2026-12-19 | 16 | Finished the sweep: `merula_subsonic` for the Subsonic prefs key, no 1.x `sonora-` asset fallback in the updater, `merula-*` workflow artifacts, and `MERULA_*`/`MYSPOTI_*` as the only env fallbacks | `refactor(rename)` |
+| 2026-12-19 | 12 | Releases publish the APK as `merula_v<version>.apk` (`v1.8.0` → `merula_v1.8.0.apk`); the in-app updater, the site links, README and release guide follow the new asset name | `fix(release)` |
 
 ## Decisions and risks
 

@@ -130,6 +130,15 @@ jobs:
           path: apks
           merge-multiple: true
 
+      - name: Name the APK for the release
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            TAG="v${{ inputs.version }}"
+          fi
+          mv apks/app-mobile-release.apk "apks/merula_${TAG}.apk"
+
       - name: Publish the GitHub release
         uses: softprops/action-gh-release@v2
         with:

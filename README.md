@@ -90,7 +90,7 @@ Also: [Immersive search](docs/screenshots/merula/immersive-search.png) ·
 ## Install
 
 Releases are published on the [releases page](https://github.com/cherifad/merula/releases).
-Download `app-mobile-release.apk` and install it on the phone (Android 10+).
+Download the release's `merula_v<version>.apk` and install it on the phone (Android 10+).
 
 On first launch, enter the server URL and credentials:
 
