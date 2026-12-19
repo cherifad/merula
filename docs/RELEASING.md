@@ -71,7 +71,7 @@ The workflow:
 1. checks that the tag is on `main`;
 2. computes `versionName = X.Y.Z` and `versionCode = X×10000 + Y×100 + Z`;
 3. signs with the keystore from the secrets;
-4. publishes **`app-mobile-release.apk`** in the GitHub Release;
+4. renames the APK to **`merula_v<version>.apk`** (tag `v1.8.0` → `merula_v1.8.0.apk`) and publishes it in the GitHub Release;
 5. the **`Ingest image`** workflow publishes the companion service to GHCR
    (`ghcr.io/cherifad/merula-ingest:X.Y.Z`, `:X.Y`, `:latest`, amd64 + arm64).
 
@@ -96,7 +96,7 @@ version=<version>`) to build the released commit.
 ### Android Auto and Android Automotive OS are two different things
 
 - **Android Auto**: the app runs **on the phone** and the car screen shows it by projection.
-  Nothing is installed in the car: the phone APK (`app-mobile-release.apk`) is enough.
+  Nothing is installed in the car: the phone APK (`merula_v<version>.apk`) is enough.
 - **Android Automotive OS**: the car runs Android itself; apps are installed in the car through the
   Play Store's "automotive" track (or a sideload for development). It is another product, rarely
   seen, and a separate APK (the `automotive` flavor). The **`Automotive APK`** workflow builds it
