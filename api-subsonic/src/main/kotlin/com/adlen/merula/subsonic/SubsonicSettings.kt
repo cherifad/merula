@@ -13,7 +13,7 @@ import androidx.security.crypto.EncryptedSharedPreferences
 object SubsonicSettings {
     private const val PREFS = "subsonic"
     private const val SECURE_PREFS = "subsonic_secure"
-    private const val MASTER_KEY = "sonora_subsonic"
+    private const val MASTER_KEY = "merula_subsonic"
     private const val KEY_URL = "url"
     private const val KEY_USER = "username"
     private const val KEY_PASS = "password"

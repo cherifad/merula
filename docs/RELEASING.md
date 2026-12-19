@@ -21,8 +21,8 @@ commit**: the workflow refuses a tag whose commit is not an ancestor of `origin/
 | `MYSPOTI_KEY_ALIAS` | the key alias |
 | `MYSPOTI_KEY_PASSWORD` | the key password |
 
-The workflows read the `MYSPOTI_*` names. The build prefers `SONORA_KEYSTORE`,
-`SONORA_KEYSTORE_PASSWORD`, `SONORA_KEY_ALIAS` and `SONORA_KEY_PASSWORD`, and falls back to the
+The workflows read the `MYSPOTI_*` names. The build prefers `MERULA_KEYSTORE`,
+`MERULA_KEYSTORE_PASSWORD`, `MERULA_KEY_ALIAS` and `MERULA_KEY_PASSWORD`, and falls back to the
 `MYSPOTI_*` ones, so the secrets can be renamed later without a code change.
 
 `keystore/` is gitignored and must stay out of the repository **and its history**: never
@@ -105,7 +105,7 @@ version=<version>`) to build the released commit.
 ## Local build
 
 ```bash
-# with keystore/keystore.properties (or the SONORA_*/MYSPOTI_* secrets)
+# with keystore/keystore.properties (or the MERULA_*/MYSPOTI_* secrets)
 ./gradlew :app:assembleMobileRelease -PappVersionName=1.7.0 -PappVersionCode=10700
 # APK: app/build/outputs/apk/mobile/release/app-mobile-release.apk
 

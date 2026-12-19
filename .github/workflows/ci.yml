@@ -125,7 +125,7 @@ jobs:
       - name: Upload the phone APK
         uses: actions/upload-artifact@v4
         with:
-          name: sonora-debug
+          name: merula-debug
           path: app/build/outputs/apk/mobile/debug/app-mobile-debug.apk
           if-no-files-found: error
           retention-days: 14

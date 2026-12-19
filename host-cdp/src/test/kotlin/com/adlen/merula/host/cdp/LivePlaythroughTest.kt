@@ -37,7 +37,7 @@ class LivePlaythroughTest {
                 if (line != last) { println("state: $line"); last = line }
             }
         }
-        val songs = (System.getProperty("sonora.songs") ?: System.getenv("MSP_SONGS") ?: "8").toInt()
+        val songs = (System.getProperty("merula.songs") ?: System.getenv("MSP_SONGS") ?: "8").toInt()
         api.player.play("spotify:playlist:37i9dQZF1DXcBWIGoYBM5M", index = 0)
         var played = 0
         try {

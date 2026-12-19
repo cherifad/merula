@@ -127,8 +127,8 @@ object UpdateChecker {
      * `merula-<beta|stable>-<version>-<abi>.apk` per ABI of [RELEASE_ABIS], and the first of [abis]
      * (the phone's, most preferred first) that has one wins, so a 64-bit phone that also runs
      * armeabi-v7a takes arm64-v8a. Older releases carry one APK without an ABI,
-     * `merula-<beta|stable>-<version>.apk` or `sonora-<version>.apk` (the app's own channel, since [fetch]
-     * only offers a release of it), taken as before. Only this channel's APK: a release carrying both
+     * `merula-<beta|stable>-<version>.apk` (the app's own channel, since [fetch] only offers a
+     * release of it), taken as before. Only this channel's APK: a release carrying both
      * must not hand a phone the other channel's build (a different package, it could not update this one),
      * and a name that matches none (or no APK for this phone's ABIs) gives no link.
      */
@@ -137,8 +137,7 @@ object UpdateChecker {
         val version = release.optString("tag_name").removePrefix("v")
         val channel = "merula-${if (beta) "beta" else "stable"}-$version"
         val byName = (0 until assets.length()).map { assets.getJSONObject(it) }.associateBy { it.optString("name") }
-        // `sonora-<version>.apk` stays: 1.x releases were published under that name.
-        val want = abis.filter { it in RELEASE_ABIS }.map { "$channel-$it.apk" } + listOf("$channel.apk", "sonora-$version.apk")
+        val want = abis.filter { it in RELEASE_ABIS }.map { "$channel-$it.apk" } + listOf("$channel.apk")
         return want.firstNotNullOfOrNull { byName[it] }?.optString("browser_download_url").orEmpty()
     }
 

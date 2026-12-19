@@ -37,12 +37,6 @@ class UpdateCheckerTest {
         assertEquals("• Local Files: a folder\n  • nested link", UpdateChecker.cleanNotes(body))
     }
     @Test fun findsTheReleaseApkOfThisChannelOnly() {
-        // An older release: one APK named after the version, whichever channel the release is.
-        val legacy = org.json.JSONObject("""{"tag_name":"v2.0.0-beta.4","assets":[
-            {"name":"checksums.txt","browser_download_url":"https://x/c.txt"},
-            {"name":"sonora-2.0.0-beta.4.apk","browser_download_url":"https://x/sonora.apk"}]}""")
-        assertEquals("https://x/sonora.apk", UpdateChecker.apkAsset(legacy, beta = true, abis = arm64))
-        assertEquals("https://x/sonora.apk", UpdateChecker.apkAsset(legacy, beta = false, abis = arm64))
         val both = org.json.JSONObject("""{"tag_name":"v2.2.1","assets":[
             {"name":"merula-stable-2.2.1.apk","browser_download_url":"https://x/stable.apk"},
             {"name":"merula-beta-2.2.1.apk","browser_download_url":"https://x/beta.apk"}]}""")

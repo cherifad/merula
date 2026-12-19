@@ -81,9 +81,8 @@ that name, so the mapping below is the final one.
 - [x] `tools/myspoti-cli` → `tools/merula-cli` (and its own help text)
 - [x] `extensions-cli` `applicationName` `myspoti-ext` → `sonora-ext`
 - [x] `host-cdp` property `myspoti.cdp` → `sonora.cdp`
-- [x] Build-time env vars: `MERULA_*`, then `SONORA_*`, then `MYSPOTI_*`, so the CI secrets
-      keep working (`UPDATE_REPO`, `KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
-      `KEY_PASSWORD`).
+- [x] Build-time env vars: `MERULA_*`, falling back to `MYSPOTI_*`, so the CI secrets keep
+      working (`UPDATE_REPO`, `KEYSTORE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
 - [x] One-time prefs migration: copy `myspoti_prefs` to `merula_prefs` on first start.
 
 ### 1.3 Deliberate exceptions (do not rename)
@@ -371,8 +370,8 @@ blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
 - [x] Identifiers that only a developer or a server sees: `MerulaRuntime`, `Theme.Merula`,
       `merula_strings.xml`, `merula_ic_notification`, `merula_shuffle_*`, the `Merula` and
       `MerulaCli` log tags, `c=Merula` in the Subsonic auth, `merula_prefs`, the Wear paths,
-      the wake locks, the release asset names. Older `sonora-<version>.apk` assets are still
-      accepted by the updater so 1.x releases stay installable.
+      the wake locks, the release asset names and the encrypted-prefs aliases
+      (`merula_subsonic`, `merula_upload`, `merula_droppedneedle`).
 - [x] `tools/merula-cli`, with the references in the code and `docs/cli.md`.
 
 ### 16.3 The addresses (done)
@@ -501,6 +500,7 @@ blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
 | 2026-12-11 | — | English/French product site in `site/` with the Pages workflow; device-framed screenshots, self-hosted Geist, direct APK link | `feat(site)` |
 | 2026-12-14 | 16 | The name Merula is already a music client (`sonorahq/sonora`, two Play listings) and its five-bar mark was shared: app now says Merula everywhere a user reads it, with a blackbird mark (launcher, accents, monochrome, notification, splash, About, favicon) | `refactor(brand)` |
 | 2026-12-14 | 16 | Package ids, namespaces, classes, resource names, prefs, log tags, `c=Merula`, release asset names and the CLI tool are Merula; the old package cannot upgrade, so a Merula install is replaced by a fresh one | `refactor(rename)!` |
+| 2026-12-19 | 16 | Finished the sweep: `merula_subsonic` for the Subsonic prefs key, no 1.x `sonora-` asset fallback in the updater, `merula-*` workflow artifacts, and `MERULA_*`/`MYSPOTI_*` as the only env fallbacks | `refactor(rename)` |
 
 ## Decisions and risks
 
@@ -508,9 +508,8 @@ blackbird in the launcher. 1.x shipped as Sonora, so `docs/releases/*` and
   sweep and keeps later diffs readable.
 - **Extension wire names stay.** `myspoti.spotify.*` / `myspoti.attest` are protocol
   identifiers; renaming them is a compatibility break, not a cosmetic change.
-- **CI secrets stay compatible.** The build reads `MERULA_*`, then `SONORA_*`, then
-  `MYSPOTI_*` so existing repository secrets keep working; the workflows still export the
-  old names.
+- **CI secrets stay compatible.** The build reads `MERULA_*`, then `MYSPOTI_*` so existing
+  repository secrets keep working; the workflows still export the old names.
 - **Capability probe is the keystone.** It turns silent `runCatching` fallbacks into
   explicit, testable behaviour.
 
